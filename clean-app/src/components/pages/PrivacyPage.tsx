@@ -1,11 +1,8 @@
 import { Lock, Settings, ShieldCheck } from 'lucide-react';
 import { translate, useT } from '../../i18n';
+import { AppLink } from '../../navigation';
 
-export interface PrivacyPageProps {
-  onNavigate: (canonicalPath: string) => void;
-}
-
-export function PrivacyPage({ onNavigate }: PrivacyPageProps) {
+export function PrivacyPage() {
   const { t, locale } = useT();
   const rawItems = translate(locale, 'pages.privacy.storageItems');
   const storageItems = Array.isArray(rawItems)
@@ -50,15 +47,14 @@ export function PrivacyPage({ onNavigate }: PrivacyPageProps) {
         </ul>
 
         <div className="pt-2 flex flex-wrap items-center gap-3">
-          <button
-            type="button"
-            onClick={() => onNavigate('/settings/')}
+          <AppLink
+            to="/settings/"
             className="inline-flex items-center gap-2 px-4 py-2 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer"
             style={{ border: '2px solid #111111', borderRadius: 'var(--radius-sm)' }}
           >
             <Settings className="w-4 h-4" aria-hidden="true" />
             <span>{t('pages.privacy.manageBtn')}</span>
-          </button>
+          </AppLink>
 
           <a
             href="mailto:workingwalkingdeadman@gmail.com"

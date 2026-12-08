@@ -116,10 +116,14 @@ function subscribe(listener: () => void): () => void {
   return () => listeners.delete(listener);
 }
 
+// Stable empty values for server rendering / hydration (storage is client-only).
+const EMPTY_FAVORITES: string[] = [];
+const EMPTY_RECENTS: RecentToolEntry[] = [];
+
 export function useFavorites(): string[] {
-  return useSyncExternalStore(subscribe, getFavorites, getFavorites);
+  return useSyncExternalStore(subscribe, getFavorites, () => EMPTY_FAVORITES);
 }
 
 export function useRecents(): RecentToolEntry[] {
-  return useSyncExternalStore(subscribe, getRecents, getRecents);
+  return useSyncExternalStore(subscribe, getRecents, () => EMPTY_RECENTS);
 }

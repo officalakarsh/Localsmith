@@ -6,3 +6,7 @@ public/pdfjs
 *.zip
 test-results
 playwright-report
+.next
+out
+next-env.d.ts
+*.tsbuildinfo

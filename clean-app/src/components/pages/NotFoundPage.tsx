@@ -1,18 +1,18 @@
 import { Home, Search } from 'lucide-react';
 import { useT } from '../../i18n';
+import { AppLink, useRoute } from '../../navigation';
+import { buildRoutePath, routeToCanonicalPath } from '../../utils/router';
+import { useShell } from '../../shell/context';
 
 export interface NotFoundPageProps {
   missingPath?: string;
-  onNavigate: (canonicalPath: string) => void;
-  onOpenSearch: () => void;
 }
 
-export function NotFoundPage({
-  missingPath,
-  onNavigate,
-  onOpenSearch
-}: NotFoundPageProps) {
+export function NotFoundPage({ missingPath }: NotFoundPageProps) {
   const { t } = useT();
+  const { openCommandPalette: onOpenSearch } = useShell();
+  const route = useRoute();
+  const shownPath = missingPath ?? buildRoutePath(routeToCanonicalPath(route), route.locale);
 
   return (
     <div className="px-4 sm:px-8 py-12 max-w-2xl mx-auto">
@@ -22,21 +22,20 @@ export function NotFoundPage({
           {t('pages.notFound.title')}
         </h1>
         <p className="text-sm text-[var(--ink-muted)]">{t('pages.notFound.desc')}</p>
-        {missingPath && (
+        {shownPath && (
           <div className="font-mono-jk text-xs px-3 py-2 bg-[var(--bg-subtle)] rounded border border-[var(--ink)]">
-            {missingPath}
+            {shownPath}
           </div>
         )}
         <div className="flex flex-wrap items-center gap-3 pt-2">
-          <button
-            type="button"
-            onClick={() => onNavigate('/')}
+          <AppLink
+            to="/"
             className="inline-flex items-center gap-2 px-4 py-2 text-sm font-extrabold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer"
             style={{ border: '2px solid #111111', borderRadius: 'var(--radius-sm)' }}
           >
             <Home className="w-4 h-4" aria-hidden="true" />
             <span>{t('pages.notFound.backHome')}</span>
-          </button>
+          </AppLink>
           <button
             type="button"
             onClick={onOpenSearch}

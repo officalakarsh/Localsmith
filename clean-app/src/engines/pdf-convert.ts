@@ -1620,10 +1620,13 @@ export async function convertDocxToPdf(
 ): Promise<{ pdfBytes: Uint8Array; html: string; warnings: string[]; pageCount: number; blockCount: number }> {
   const copy = new Uint8Array(docxBytes.byteLength);
   copy.set(docxBytes);
-  const input: Parameters<typeof mammoth.convertToHtml>[0] =
-    typeof Buffer !== 'undefined'
-      ? { buffer: Buffer.from(copy) }
-      : { arrayBuffer: copy.buffer };
+  // Pass both forms: mammoth's Node build reads `buffer`, its browser build reads
+  // `arrayBuffer`. (Checking `typeof Buffer` is unreliable: some bundlers expose a
+  // Buffer polyfill in the browser.)
+  const input = {
+    arrayBuffer: copy.buffer,
+    ...(typeof Buffer !== 'undefined' ? { buffer: Buffer.from(copy) } : {})
+  } as Parameters<typeof mammoth.convertToHtml>[0];
 
   const res = await mammoth.convertToHtml(input);
 

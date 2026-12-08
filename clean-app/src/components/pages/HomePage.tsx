@@ -8,20 +8,14 @@ import {
   getToolsByCategory
 } from '../../tools/registry';
 import { resolveAssetUrl } from '../../utils/assets';
+import { BUILD_TARGET } from '../../utils/runtime';
+import { AppLink } from '../../navigation';
+import { useShell } from '../../shell/context';
 import { CategoryIcon } from '../layout/Icons';
 
-export interface HomePageProps {
-  onNavigate: (canonicalPath: string) => void;
-  onFilePicked: (file: File, source: 'drop' | 'pick' | 'paste') => void;
-  onTriggerPaste: () => void;
-}
-
-export function HomePage({
-  onNavigate,
-  onFilePicked,
-  onTriggerPaste
-}: HomePageProps) {
+export function HomePage() {
   const { t, toolMeta } = useT();
+  const { openFileInRouter: onFilePicked, triggerPaste: onTriggerPaste } = useShell();
   const favorites = useFavorites();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [dragOver, setDragOver] = useState(false);
@@ -66,7 +60,7 @@ export function HomePage({
             {t('home.subcopySuffix')}
           </p>
 
-          {(typeof __BUILD_TARGET__ === 'undefined' || __BUILD_TARGET__ !== 'ext') && (
+          {BUILD_TARGET !== 'ext' && (
             <p className="max-w-xl text-sm text-[var(--ink-muted)]">
               An independent browser toolbox inspired by{' '}
               <a href="https://jellykit.site/" className="underline underline-offset-2">
@@ -79,15 +73,14 @@ export function HomePage({
           {/* Primary CTAs */}
           <div className="flex flex-wrap items-center gap-3">
 
-            <button
-              type="button"
-              onClick={() => onNavigate('/contact/')}
+            <AppLink
+              to="/contact/"
               className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-extrabold bg-[var(--surface)] jk-tactile-sm cursor-pointer"
               style={{ borderRadius: 'var(--radius-sm)' }}
             >
               <Mail className="w-4 h-4" aria-hidden="true" />
               <span>{t('home.ctaContact')}</span>
-            </button>
+            </AppLink>
           </div>
 
           {/* Striped Yellow Universal Dropzone Card */}
@@ -365,13 +358,12 @@ export function HomePage({
                         />
                       </button>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => onNavigate(`/tools/${tool.slug}/`)}
+                    <AppLink
+                      to={`/tools/${tool.slug}/`}
                       className="block text-start font-extrabold text-sm hover:underline cursor-pointer"
                     >
                       {meta.name}
-                    </button>
+                    </AppLink>
                     <p className="text-xs text-[var(--ink-muted)] line-clamp-2">
                       {meta.shortDesc}
                     </p>
@@ -396,10 +388,9 @@ export function HomePage({
           {CATEGORY_METAS.map((cat) => {
             const count = getToolsByCategory(cat.id).length;
             return (
-              <button
+              <AppLink
                 key={cat.id}
-                type="button"
-                onClick={() => onNavigate(`/${cat.id}/`)}
+                to={`/${cat.id}/`}
                 className="p-4 text-start bg-[var(--surface)] jk-tactile cursor-pointer flex flex-col justify-between gap-3"
                 style={{ borderRadius: 'var(--radius-md)' }}
               >
@@ -427,7 +418,7 @@ export function HomePage({
                 <p className="text-xs text-[var(--ink-muted)] leading-relaxed">
                   {t(`categories.${cat.id}.description`)}
                 </p>
-              </button>
+              </AppLink>
             );
           })}
         </div>

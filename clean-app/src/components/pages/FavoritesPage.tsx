@@ -3,12 +3,9 @@ import { useT } from '../../i18n';
 import { clearFavorites, toggleFavorite, useFavorites } from '../../state/favorites-recents';
 import { getCategoryMeta, getToolBySlug } from '../../tools/registry';
 import { CategoryIcon } from '../layout/Icons';
+import { AppLink } from '../../navigation';
 
-export interface FavoritesPageProps {
-  onNavigate: (canonicalPath: string) => void;
-}
-
-export function FavoritesPage({ onNavigate }: FavoritesPageProps) {
+export function FavoritesPage() {
   const { t, toolMeta } = useT();
   const favorites = useFavorites();
 
@@ -66,13 +63,12 @@ export function FavoritesPage({ onNavigate }: FavoritesPageProps) {
                     >
                       <CategoryIcon category={cat.id} className="w-3.5 h-3.5" />
                     </span>
-                    <button
-                      type="button"
-                      onClick={() => onNavigate(`/tools/${slug}/`)}
+                    <AppLink
+                      to={`/tools/${slug}/`}
                       className="font-extrabold text-sm text-start truncate hover:underline cursor-pointer"
                     >
                       {meta.name}
-                    </button>
+                    </AppLink>
                   </div>
 
                   <button
@@ -85,14 +81,14 @@ export function FavoritesPage({ onNavigate }: FavoritesPageProps) {
                   </button>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => onNavigate(`/tools/${slug}/`)}
+                <AppLink
+                  to={`/tools/${slug}/`}
+                  aria-label={`Open ${meta.name}`}
                   className="inline-flex items-center gap-1 text-xs font-extrabold hover:underline cursor-pointer self-end"
                 >
                   <span>Open</span>
                   <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                </button>
+                </AppLink>
               </div>
             );
           })}

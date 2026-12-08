@@ -14,6 +14,8 @@ import type { ToolDefinition } from '../../types/tool';
 import { useT } from '../../i18n';
 import { recordRecentTool, toggleFavorite, useFavorites } from '../../state/favorites-recents';
 import { getCategoryMeta, getRelatedTools } from '../../tools/registry';
+import { AppLink } from '../../navigation';
+import { useShell } from '../../shell/context';
 import { CategoryIcon } from '../layout/Icons';
 
 export interface ToolShellContextValue {
@@ -73,10 +75,9 @@ class ToolErrorBoundary extends Component<
 
 export interface ToolHeaderBarProps {
   tool: ToolDefinition;
-  onNavigate: (canonicalPath: string) => void;
 }
 
-export function ToolTopBarHeader({ tool, onNavigate }: ToolHeaderBarProps) {
+export function ToolTopBarHeader({ tool }: ToolHeaderBarProps) {
   const { t, toolMeta } = useT();
   const favorites = useFavorites();
   const starred = favorites.includes(tool.slug);
@@ -85,10 +86,10 @@ export function ToolTopBarHeader({ tool, onNavigate }: ToolHeaderBarProps) {
 
   return (
     <div className="flex items-center gap-2.5 min-w-0">
-      <button
-        type="button"
-        onClick={() => onNavigate(`/${tool.category}/`)}
+      <AppLink
+        to={`/${tool.category}/`}
         title={t(`categories.${tool.category}.name`)}
+        aria-label={t(`categories.${tool.category}.name`)}
         className="w-8 h-8 shrink-0 inline-flex items-center justify-center cursor-pointer"
         style={{
           backgroundColor: catMeta.accentVar,
@@ -98,7 +99,7 @@ export function ToolTopBarHeader({ tool, onNavigate }: ToolHeaderBarProps) {
         }}
       >
         <CategoryIcon category={tool.category} className="w-4 h-4" />
-      </button>
+      </AppLink>
 
       <div className="min-w-0">
         <div className="font-mono-jk text-[10px] font-bold uppercase tracking-wider text-[var(--ink-muted)] leading-none">
@@ -142,18 +143,11 @@ export interface ToolShellProps {
   tool: ToolDefinition;
   initialFile?: File | null;
   onClearInitialFile?: () => void;
-  onNavigate: (canonicalPath: string) => void;
-  onHeaderActionsChange?: (actions: ReactNode) => void;
 }
 
-export function ToolShell({
-  tool,
-  initialFile,
-  onClearInitialFile,
-  onNavigate,
-  onHeaderActionsChange
-}: ToolShellProps) {
+export function ToolShell({ tool, initialFile, onClearInitialFile }: ToolShellProps) {
   const { t, toolMeta } = useT();
+  const { setToolHeaderActions: onHeaderActionsChange } = useShell();
   const [statusText, setStatusText] = useState<string>('');
   const [ToolComponent, setToolComponent] = useState<React.ComponentType<{
     tool: ToolDefinition;
@@ -165,7 +159,7 @@ export function ToolShell({
   useEffect(() => {
     recordRecentTool(tool.slug);
     setStatusText('');
-    onHeaderActionsChange?.(null);
+    onHeaderActionsChange(null);
   }, [tool.slug, onHeaderActionsChange]);
 
   useEffect(() => {
@@ -192,7 +186,7 @@ export function ToolShell({
   const contextValue = useMemo<ToolShellContextValue>(
     () => ({
       setStatusText,
-      setHeaderActions: (actions) => onHeaderActionsChange?.(actions)
+      setHeaderActions: (actions) => onHeaderActionsChange(actions)
     }),
     [onHeaderActionsChange]
   );
@@ -286,11 +280,10 @@ export function ToolShell({
                   const relCat = getCategoryMeta(rel.category);
                   const relMeta = toolMeta(rel.slug);
                   return (
-                    <button
+                    <AppLink
                       key={rel.slug}
-                      type="button"
-                      onClick={() => onNavigate(`/tools/${rel.slug}/`)}
-                      className="p-4 text-start bg-[var(--surface)] jk-tactile cursor-pointer space-y-1.5"
+                      to={`/tools/${rel.slug}/`}
+                      className="block p-4 text-start bg-[var(--surface)] jk-tactile cursor-pointer space-y-1.5"
                       style={{ borderRadius: 'var(--radius-md)' }}
                     >
                       <div className="flex items-center gap-2">
@@ -310,7 +303,7 @@ export function ToolShell({
                       <p className="text-xs text-[var(--ink-muted)] line-clamp-2">
                         {relMeta.shortDesc}
                       </p>
-                    </button>
+                    </AppLink>
                   );
                 })}
               </div>

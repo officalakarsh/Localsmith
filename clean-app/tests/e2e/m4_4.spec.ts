@@ -83,7 +83,7 @@ test('M4.4 serves all 20 developer tool routes HTTP 200 and processes real input
   // Regex tester + ReDoS guard check
   await page.goto('/tools/regex-tester/');
   await page.getByRole('textbox', { name: 'Regex pattern', exact: true }).fill('(a+)+');
-  await expect(page.getByRole('alert')).toContainText('ReDoS');
+  await expect(page.locator('[role="alert"]:not(#__next-route-announcer__)')).toContainText('ReDoS');
   await page.getByRole('textbox', { name: 'Regex pattern', exact: true }).fill('\\d+');
   await page.locator('#regex-test-text').fill('Port 4179 and 8080');
   await expect(page.getByTestId('regex-output')).toContainText('4179');

@@ -70,7 +70,7 @@ test('M4.1 serves all 18 developer tool routes HTTP 200 and processes real input
   await page.locator('#m41-input').fill('SGVsbG8g8J+MjQ==');
   await expect(page.locator('#m41-output')).toHaveValue('Hello 🌍');
   await page.locator('#m41-input').fill('!!!');
-  await expect(page.getByRole('alert')).toContainText('Invalid Base64 characters');
+  await expect(page.locator('[role="alert"]:not(#__next-route-announcer__)')).toContainText('Invalid Base64 characters');
 
   await page.goto('/tools/url-encoder/');
   await page.locator('#m41-input').fill('hello world & café=🌍');

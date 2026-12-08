@@ -6,13 +6,14 @@ import tailwindcss from '@tailwindcss/vite';
 import { defineConfig, type Plugin } from 'vite';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const buildTarget = process.env.BUILD_TARGET === 'ext' ? 'ext' : 'web';
+// Vite now only builds the Chrome extension; the website is built by Next.js.
+const buildTarget = 'ext' as const;
 
 function cleanOutDirPlugin(): Plugin {
   return {
     name: 'jellykit-clean-outdir',
     buildStart() {
-      const outDir = path.resolve(__dirname, buildTarget === 'ext' ? 'dist-ext' : 'dist-web');
+      const outDir = path.resolve(__dirname, 'dist-ext');
       if (fs.existsSync(outDir)) {
         const staleDir = `${outDir}.old-${Date.now()}`;
         fs.renameSync(outDir, staleDir);
@@ -30,7 +31,6 @@ function copyExtFilesPlugin(): Plugin {
   return {
     name: 'jellykit-copy-ext-files',
     closeBundle() {
-      if (buildTarget !== 'ext') return;
       const outDir = path.resolve(__dirname, 'dist-ext');
       const extDir = path.resolve(__dirname, 'ext');
       fs.mkdirSync(outDir, { recursive: true });
@@ -40,57 +40,22 @@ function copyExtFilesPlugin(): Plugin {
   };
 }
 
-function patchSiglumEnginePlugin(): Plugin {
-  const compilerIdPattern = /@siglum[/\\]engine[/\\]src[/\\]compiler\.js$/;
-  const bundlesIdPattern = /@siglum[/\\]engine[/\\]src[/\\]bundles\.js$/;
-  const fallbackPattern =
-    /if\s*\(\s*!workerUrl\s*\)\s*\{[\s\S]*?new URL\(\s*['"]\.\/worker\.js['"]\s*,\s*import\.meta\.url\s*\)[\s\S]*?URL\.createObjectURL\([^)]*\)\s*;?\s*\}/;
-  const bundleEncodingPattern =
-    /const contentEncoding = response\.headers\.get\('Content-Encoding'\);\s*const format = contentEncoding === 'br' \? 'none' : 'gzip';/;
-
-  return {
-    name: 'jellykit-patch-siglum-engine',
-    enforce: 'pre',
-    transform(code, id) {
-      const cleanId = id.split('?')[0];
-      if (compilerIdPattern.test(cleanId)) {
-        if (!fallbackPattern.test(code)) return null;
-        return {
-          code: code.replace(
-            fallbackPattern,
-            "if (!workerUrl) { throw new Error('workerUrl is required for offline MV3 CSP compliance'); }"
-          ),
-          map: null
-        };
-      }
-      if (bundlesIdPattern.test(cleanId)) {
-        if (!bundleEncodingPattern.test(code)) return null;
-        return {
-          code: code.replace(
-            bundleEncodingPattern,
-            "const contentEncoding = (response.headers.get('Content-Encoding') || '').trim().toLowerCase();\n        const format = (contentEncoding === 'br' || contentEncoding === 'gzip') ? 'none' : 'gzip';"
-          ),
-          map: null
-        };
-      }
-      return null;
-    }
-  };
-}
-
 export default defineConfig({
-  base: buildTarget === 'ext' ? './' : '/',
-  plugins: [cleanOutDirPlugin(), patchSiglumEnginePlugin(), react(), tailwindcss(), copyExtFilesPlugin()],
+  base: './',
+  plugins: [cleanOutDirPlugin(), react(), tailwindcss(), copyExtFilesPlugin()],
+  // Tailwind runs through @tailwindcss/vite here; ignore postcss.config.mjs (Next.js only).
+  css: { postcss: { plugins: [] } },
   resolve: {
     alias: {
       'blake3-wasm/browser.js': path.resolve(__dirname, 'src/utils/blake3-shim.ts')
     }
   },
   define: {
-    __BUILD_TARGET__: JSON.stringify(buildTarget)
+    'process.env.NEXT_PUBLIC_BUILD_TARGET': JSON.stringify(buildTarget),
+    'process.env.NEXT_PUBLIC_BASE_URL': JSON.stringify('./')
   },
   build: {
-    outDir: buildTarget === 'ext' ? 'dist-ext' : 'dist-web',
+    outDir: 'dist-ext',
     emptyOutDir: false,
     target: 'es2022'
   }

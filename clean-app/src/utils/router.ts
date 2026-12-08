@@ -121,3 +121,29 @@ export function buildHref(canonicalRoute: string, locale: LocaleCode, useHashRou
   const path = buildRoutePath(canonicalRoute, locale);
   return useHashRouter ? `#${path}` : path;
 }
+
+/** Inverse of parseRoutePath: the locale-free canonical path for a parsed route. */
+export function routeToCanonicalPath(route: ParsedRoute): string {
+  switch (route.kind) {
+    case 'home':
+      return '/';
+    case 'category':
+      return `/${route.category}/`;
+    case 'tool':
+      return `/tools/${route.slug}/`;
+    case 'not-found':
+      return stripLocalePrefix(route.path);
+    default:
+      return `/${route.kind}/`;
+  }
+}
+
+/** Every canonical (locale-free) static page path besides home, categories and tools. */
+export const STATIC_PAGE_KINDS = [
+  'recent',
+  'favorites',
+  'career',
+  'contact',
+  'privacy',
+  'settings'
+] as const;

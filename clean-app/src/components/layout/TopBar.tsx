@@ -1,34 +1,31 @@
 import type { ReactNode } from 'react';
 import { Globe, Menu, Moon, Settings, Sun } from 'lucide-react';
-import type { LocaleCode, ParsedRoute } from '../../types/tool';
+import type { LocaleCode } from '../../types/tool';
 import { SUPPORTED_LOCALES, useT } from '../../i18n';
+import { AppLink, useChangeLocale, useRoute } from '../../navigation';
+import { useShell } from '../../shell/context';
 import { toggleLightDarkTheme, usePreferences } from '../../state/preferences';
 
 export interface TopBarProps {
-  route: ParsedRoute;
   viewLabel: string;
   toolHeaderSlot?: ReactNode;
   toolActionsSlot?: ReactNode;
-  onNavigate: (canonicalPath: string) => void;
-  onChangeLocale: (locale: LocaleCode) => void;
-  onOpenCommandPalette: () => void;
-  onOpenFilePicker: () => void;
-  onTriggerPaste: () => void;
   onOpenMobileMenu: () => void;
 }
 
 export function TopBar({
-  route,
   viewLabel,
   toolHeaderSlot,
   toolActionsSlot,
-  onNavigate,
-  onChangeLocale,
-  onOpenCommandPalette,
-  onOpenFilePicker,
-  onTriggerPaste,
   onOpenMobileMenu
 }: TopBarProps) {
+  const route = useRoute();
+  const changeLocale = useChangeLocale();
+  const {
+    openCommandPalette: onOpenCommandPalette,
+    openFilePicker: onOpenFilePicker,
+    triggerPaste: onTriggerPaste
+  } = useShell();
   const { t, locale } = useT();
   const { resolvedTheme } = usePreferences();
   const isToolRoute = route.kind === 'tool' && Boolean(toolHeaderSlot);
@@ -99,7 +96,7 @@ export function TopBar({
           <select
             aria-label={t('topBar.languageLabel')}
             value={locale}
-            onChange={(e) => onChangeLocale(e.target.value as LocaleCode)}
+            onChange={(e) => changeLocale(e.target.value as LocaleCode)}
             className="bg-transparent font-mono-jk text-xs font-bold uppercase focus:outline-none cursor-pointer"
           >
             {SUPPORTED_LOCALES.map((loc) => (
@@ -134,16 +131,15 @@ export function TopBar({
           )}
         </button>
 
-        <button
-          type="button"
-          onClick={() => onNavigate('/settings/')}
+        <AppLink
+          to="/settings/"
           aria-label={t('topBar.settingsLabel')}
           title={t('topBar.settingsLabel')}
           className="p-1.5 bg-[var(--surface)] jk-tactile-sm cursor-pointer"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           <Settings className="w-4 h-4" aria-hidden="true" />
-        </button>
+        </AppLink>
       </div>
     </header>
   );

@@ -5,13 +5,13 @@ import { useT } from '../../i18n';
 import { toggleFavorite, useFavorites } from '../../state/favorites-recents';
 import { getCategoryMeta, getToolsByCategory } from '../../tools/registry';
 import { CategoryIcon } from '../layout/Icons';
+import { AppLink } from '../../navigation';
 
 export interface CategoryPageProps {
   category: CategoryId;
-  onNavigate: (canonicalPath: string) => void;
 }
 
-export function CategoryPage({ category, onNavigate }: CategoryPageProps) {
+export function CategoryPage({ category }: CategoryPageProps) {
   const { t, toolMeta } = useT();
   const favorites = useFavorites();
   const [filter, setFilter] = useState('');
@@ -110,13 +110,12 @@ export function CategoryPage({ category, onNavigate }: CategoryPageProps) {
               >
                 <div className="space-y-1.5">
                   <div className="flex items-start justify-between gap-2">
-                    <button
-                      type="button"
-                      onClick={() => onNavigate(`/tools/${tool.slug}/`)}
+                    <AppLink
+                      to={`/tools/${tool.slug}/`}
                       className="text-start font-extrabold text-base hover:underline cursor-pointer"
                     >
-                      {meta.name}
-                    </button>
+                      <h2 className="inline">{meta.name}</h2>
+                    </AppLink>
                     <button
                       type="button"
                       onClick={() => toggleFavorite(tool.slug)}
@@ -141,14 +140,14 @@ export function CategoryPage({ category, onNavigate }: CategoryPageProps) {
                   <span className="font-mono-jk text-[11px] text-[var(--ink-muted)]">
                     /tools/{tool.slug}/
                   </span>
-                  <button
-                    type="button"
-                    onClick={() => onNavigate(`/tools/${tool.slug}/`)}
+                  <AppLink
+                    to={`/tools/${tool.slug}/`}
+                    aria-label={`Open ${meta.name}`}
                     className="inline-flex items-center gap-1 text-xs font-extrabold hover:underline cursor-pointer"
                   >
                     <span>Open</span>
                     <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                  </button>
+                  </AppLink>
                 </div>
               </div>
             );

@@ -3,12 +3,9 @@ import { useT } from '../../i18n';
 import { clearRecents, useRecents } from '../../state/favorites-recents';
 import { getCategoryMeta, getToolBySlug } from '../../tools/registry';
 import { CategoryIcon } from '../layout/Icons';
+import { AppLink } from '../../navigation';
 
-export interface RecentPageProps {
-  onNavigate: (canonicalPath: string) => void;
-}
-
-export function RecentPage({ onNavigate }: RecentPageProps) {
+export function RecentPage() {
   const { t, toolMeta } = useT();
   const recents = useRecents();
 
@@ -48,11 +45,10 @@ export function RecentPage({ onNavigate }: RecentPageProps) {
             const meta = toolMeta(entry.slug);
             const cat = getCategoryMeta(tool?.category ?? 'utilities');
             return (
-              <button
+              <AppLink
                 key={entry.slug}
-                type="button"
-                onClick={() => onNavigate(`/tools/${entry.slug}/`)}
-                className="p-4 text-start bg-[var(--surface)] jk-tactile cursor-pointer space-y-2"
+                to={`/tools/${entry.slug}/`}
+                className="block p-4 text-start bg-[var(--surface)] jk-tactile cursor-pointer space-y-2"
                 style={{ borderRadius: 'var(--radius-md)' }}
               >
                 <div className="flex items-center justify-between gap-2">
@@ -73,7 +69,7 @@ export function RecentPage({ onNavigate }: RecentPageProps) {
                 <div className="font-mono-jk text-[11px] text-[var(--ink-muted)]">
                   {new Date(entry.ts).toLocaleString()}
                 </div>
-              </button>
+              </AppLink>
             );
           })}
         </div>

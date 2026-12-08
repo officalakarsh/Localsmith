@@ -13,28 +13,23 @@ import {
   ShieldCheck,
   Star
 } from 'lucide-react';
-import type { CategoryId, ParsedRoute } from '../../types/tool';
+import type { CategoryId } from '../../types/tool';
 import { useT } from '../../i18n';
+import { AppLink, useNavigation } from '../../navigation';
+import { useShell } from '../../shell/context';
 import { setSidebarCollapsed, usePreferences } from '../../state/preferences';
 import { CATEGORY_METAS, getToolsByCategory } from '../../tools/registry';
 import { resolveAssetUrl } from '../../utils/assets';
 import { CategoryIcon } from './Icons';
 
 export interface SidebarProps {
-  route: ParsedRoute;
-  onNavigate: (canonicalPath: string) => void;
-  onOpenSearch: () => void;
   compactDrawer?: boolean;
   onCloseDrawer?: () => void;
 }
 
-export function Sidebar({
-  route,
-  onNavigate,
-  onOpenSearch,
-  compactDrawer = false,
-  onCloseDrawer
-}: SidebarProps) {
+export function Sidebar({ compactDrawer = false, onCloseDrawer }: SidebarProps) {
+  const { route, navigate } = useNavigation();
+  const { openCommandPalette: onOpenSearch } = useShell();
   const { t, toolMeta } = useT();
   const { sidebarCollapsed } = usePreferences();
   const collapsed = !compactDrawer && sidebarCollapsed;
@@ -44,7 +39,7 @@ export function Sidebar({
   const [expandedCat, setExpandedCat] = useState<CategoryId | null>(initialExpanded);
 
   const navigateAndClose = (path: string) => {
-    onNavigate(path);
+    navigate(path);
     onCloseDrawer?.();
   };
 
@@ -112,10 +107,11 @@ export function Sidebar({
             {featuredSlice.map((tool) => {
               const activeTool = route.kind === 'tool' && route.slug === tool.slug;
               return (
-                <button
+                <AppLink
                   key={tool.slug}
-                  type="button"
-                  onClick={() => navigateAndClose(`/tools/${tool.slug}/`)}
+                  to={`/tools/${tool.slug}/`}
+                  onClick={onCloseDrawer}
+                  aria-current={activeTool ? 'page' : undefined}
                   className="block w-full text-start text-xs py-1 px-2 rounded cursor-pointer truncate hover:underline"
                   style={{
                     fontWeight: activeTool ? 800 : 500,
@@ -123,18 +119,18 @@ export function Sidebar({
                   }}
                 >
                   {toolMeta(tool.slug).name}
-                </button>
+                </AppLink>
               );
             })}
-            <button
-              type="button"
-              onClick={() => navigateAndClose(`/${catId}/`)}
+            <AppLink
+              to={`/${catId}/`}
+              onClick={onCloseDrawer}
               className="block w-full text-start font-mono-jk text-[11px] font-bold py-1 px-2 cursor-pointer hover:underline"
             >
               {tools.length > 0
                 ? t('nav.allCount', { count: tools.length })
                 : t('nav.openCategory', { name: t(`categories.${catId}.name`) })}
-            </button>
+            </AppLink>
           </div>
         )}
       </div>
@@ -161,9 +157,9 @@ export function Sidebar({
         className="flex items-center justify-between gap-2 px-3 py-3 shrink-0"
         style={{ borderBlockEnd: 'var(--border)' }}
       >
-        <button
-          type="button"
-          onClick={() => navigateAndClose('/')}
+        <AppLink
+          to="/"
+          onClick={onCloseDrawer}
           className="flex items-center gap-2.5 min-w-0 cursor-pointer text-start"
         >
           <img
@@ -183,7 +179,7 @@ export function Sidebar({
               {t('nav.brand')}
             </span>
           )}
-        </button>
+        </AppLink>
 
         {!compactDrawer && (
           <button
@@ -230,36 +226,36 @@ export function Sidebar({
       {/* Scrollable Nav & Categories */}
       <nav className="flex-1 overflow-y-auto jk-scroll-area px-2.5 pb-3 space-y-3">
         <div className="space-y-1">
-          <button
-            type="button"
-            onClick={() => navigateAndClose('/')}
+          <AppLink
+            to="/"
+            onClick={onCloseDrawer}
             className="w-full flex items-center gap-2.5 px-2.5 py-2 text-sm font-bold cursor-pointer"
             style={primaryBtnStyle(route.kind === 'home')}
             title={collapsed ? t('nav.home') : undefined}
           >
             <Home className="w-4 h-4 shrink-0" aria-hidden="true" />
             {!collapsed && <span>{t('nav.home')}</span>}
-          </button>
-          <button
-            type="button"
-            onClick={() => navigateAndClose('/recent/')}
+          </AppLink>
+          <AppLink
+            to="/recent/"
+            onClick={onCloseDrawer}
             className="w-full flex items-center gap-2.5 px-2.5 py-2 text-sm font-bold cursor-pointer"
             style={primaryBtnStyle(route.kind === 'recent')}
             title={collapsed ? t('nav.recent') : undefined}
           >
             <Clock className="w-4 h-4 shrink-0" aria-hidden="true" />
             {!collapsed && <span>{t('nav.recent')}</span>}
-          </button>
-          <button
-            type="button"
-            onClick={() => navigateAndClose('/favorites/')}
+          </AppLink>
+          <AppLink
+            to="/favorites/"
+            onClick={onCloseDrawer}
             className="w-full flex items-center gap-2.5 px-2.5 py-2 text-sm font-bold cursor-pointer"
             style={primaryBtnStyle(route.kind === 'favorites')}
             title={collapsed ? t('nav.favorites') : undefined}
           >
             <Star className="w-4 h-4 shrink-0" aria-hidden="true" />
             {!collapsed && <span>{t('nav.favorites')}</span>}
-          </button>
+          </AppLink>
         </div>
 
         <div className="pt-1 space-y-1">
@@ -271,9 +267,9 @@ export function Sidebar({
           {firstSix.map((meta) => renderCategoryRow(meta.id, meta.accentVar))}
 
           {/* Career / Sponsors entry matching screenshot-1 */}
-          <button
-            type="button"
-            onClick={() => navigateAndClose('/career/')}
+          <AppLink
+            to="/career/"
+            onClick={onCloseDrawer}
             title={collapsed ? t('nav.career') : undefined}
             className="w-full flex items-center justify-between gap-2 px-2.5 py-1.5 text-sm font-semibold cursor-pointer"
             style={{
@@ -303,7 +299,7 @@ export function Sidebar({
                 <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
               </span>
             )}
-          </button>
+          </AppLink>
 
           {remainingSix.map((meta) => renderCategoryRow(meta.id, meta.accentVar))}
         </div>
@@ -315,38 +311,38 @@ export function Sidebar({
         style={{ borderBlockStart: 'var(--border)' }}
       >
 
-        <button
-          type="button"
-          onClick={() => navigateAndClose('/contact/')}
+        <AppLink
+          to="/contact/"
+          onClick={onCloseDrawer}
           className="w-full flex items-center gap-2.5 px-2.5 py-1.5 text-xs font-bold cursor-pointer"
           style={primaryBtnStyle(route.kind === 'contact')}
           title={collapsed ? t('nav.contact') : undefined}
         >
           <Mail className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
           {!collapsed && <span>{t('nav.contact')}</span>}
-        </button>
+        </AppLink>
 
-        <button
-          type="button"
-          onClick={() => navigateAndClose('/privacy/')}
+        <AppLink
+          to="/privacy/"
+          onClick={onCloseDrawer}
           className="w-full flex items-center gap-2.5 px-2.5 py-1.5 text-xs font-bold cursor-pointer"
           style={primaryBtnStyle(route.kind === 'privacy')}
           title={collapsed ? t('nav.privacy') : undefined}
         >
           <ShieldCheck className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
           {!collapsed && <span>{t('nav.privacy')}</span>}
-        </button>
+        </AppLink>
 
-        <button
-          type="button"
-          onClick={() => navigateAndClose('/settings/')}
+        <AppLink
+          to="/settings/"
+          onClick={onCloseDrawer}
           className="w-full flex items-center gap-2.5 px-2.5 py-1.5 text-xs font-bold cursor-pointer"
           style={primaryBtnStyle(route.kind === 'settings')}
           title={collapsed ? t('nav.settings') : undefined}
         >
           <Settings className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
           {!collapsed && <span>{t('nav.settings')}</span>}
-        </button>
+        </AppLink>
       </div>
     </aside>
   );

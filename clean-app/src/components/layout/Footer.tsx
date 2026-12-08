@@ -1,10 +1,7 @@
 import { useT } from '../../i18n';
+import { AppLink } from '../../navigation';
 
-export interface FooterProps {
-  onNavigate: (canonicalPath: string) => void;
-}
-
-export function Footer({ onNavigate }: FooterProps) {
+export function Footer() {
   const { t } = useT();
 
   return (
@@ -23,37 +20,24 @@ export function Footer({ onNavigate }: FooterProps) {
           </a>
         </div>
 
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-semibold">
+        <nav
+          aria-label="Footer"
+          className="flex flex-wrap items-center gap-x-4 gap-y-1 font-semibold"
+        >
           <span className="font-mono-jk hidden md:inline">{t('footer.tagline')}</span>
-          <button
-            type="button"
-            onClick={() => onNavigate('/career/')}
-            className="hover:underline cursor-pointer"
-          >
+          <AppLink to="/career/" className="hover:underline">
             {t('nav.career')}
-          </button>
-          <button
-            type="button"
-            onClick={() => onNavigate('/privacy/')}
-            className="hover:underline cursor-pointer"
-          >
+          </AppLink>
+          <AppLink to="/privacy/" className="hover:underline">
             {t('nav.privacy')}
-          </button>
-          <button
-            type="button"
-            onClick={() => onNavigate('/contact/')}
-            className="hover:underline cursor-pointer"
-          >
+          </AppLink>
+          <AppLink to="/contact/" className="hover:underline">
             {t('nav.contact')}
-          </button>
-          <button
-            type="button"
-            onClick={() => onNavigate('/settings/')}
-            className="hover:underline cursor-pointer"
-          >
+          </AppLink>
+          <AppLink to="/settings/" className="hover:underline">
             {t('nav.settings')}
-          </button>
-        </div>
+          </AppLink>
+        </nav>
       </div>
     </footer>
   );

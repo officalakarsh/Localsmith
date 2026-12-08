@@ -1,0 +1,2538 @@
+[
+ {
+  "slug": "bill-generator",
+  "category": "business"
+ },
+ {
+  "slug": "break-even-calculator",
+  "category": "business",
+  "featured": true
+ },
+ {
+  "slug": "commission-calculator",
+  "category": "business"
+ },
+ {
+  "slug": "conversion-rate",
+  "category": "business"
+ },
+ {
+  "slug": "cpc-calculator",
+  "category": "business"
+ },
+ {
+  "slug": "cpm-calculator",
+  "category": "business"
+ },
+ {
+  "slug": "credit-note",
+  "category": "business"
+ },
+ {
+  "slug": "ctr-calculator",
+  "category": "business"
+ },
+ {
+  "slug": "expense-report",
+  "category": "business"
+ },
+ {
+  "slug": "freelance-rate-calculator",
+  "category": "business"
+ },
+ {
+  "slug": "invoice-generator",
+  "category": "business",
+  "featured": true
+ },
+ {
+  "slug": "invoice-hours",
+  "category": "business"
+ },
+ {
+  "slug": "markup-calculator",
+  "category": "business"
+ },
+ {
+  "slug": "packing-slip",
+  "category": "business"
+ },
+ {
+  "slug": "profit-margin",
+  "category": "business",
+  "featured": true
+ },
+ {
+  "slug": "proforma-invoice",
+  "category": "business"
+ },
+ {
+  "slug": "purchase-order",
+  "category": "business"
+ },
+ {
+  "slug": "quote-generator",
+  "category": "business",
+  "featured": true
+ },
+ {
+  "slug": "receipt-generator",
+  "category": "business",
+  "featured": true
+ },
+ {
+  "slug": "revenue-calculator",
+  "category": "business"
+ },
+ {
+  "slug": "roas-calculator",
+  "category": "business"
+ },
+ {
+  "slug": "roi-calculator",
+  "category": "business",
+  "featured": true
+ },
+ {
+  "slug": "salary-calculator",
+  "category": "business",
+  "featured": true
+ },
+ {
+  "slug": "csv-analyzer",
+  "category": "data"
+ },
+ {
+  "slug": "csv-chart",
+  "category": "data",
+  "featured": true
+ },
+ {
+  "slug": "csv-cleaner",
+  "category": "data"
+ },
+ {
+  "slug": "csv-delimiter-converter",
+  "category": "data"
+ },
+ {
+  "slug": "csv-duplicates",
+  "category": "data"
+ },
+ {
+  "slug": "csv-formatter",
+  "category": "data"
+ },
+ {
+  "slug": "csv-merge-columns",
+  "category": "data"
+ },
+ {
+  "slug": "csv-missing",
+  "category": "data"
+ },
+ {
+  "slug": "csv-sort-filter",
+  "category": "data"
+ },
+ {
+  "slug": "csv-split-column",
+  "category": "data"
+ },
+ {
+  "slug": "csv-studio",
+  "category": "data",
+  "featured": true
+ },
+ {
+  "slug": "csv-to-json",
+  "category": "data",
+  "featured": true
+ },
+ {
+  "slug": "csv-to-tsv",
+  "category": "data"
+ },
+ {
+  "slug": "csv-validator",
+  "category": "data"
+ },
+ {
+  "slug": "json-diff",
+  "category": "data",
+  "featured": true
+ },
+ {
+  "slug": "json-formatter",
+  "category": "data",
+  "featured": true
+ },
+ {
+  "slug": "json-schema",
+  "category": "data",
+  "featured": true
+ },
+ {
+  "slug": "json-studio",
+  "category": "data",
+  "featured": true
+ },
+ {
+  "slug": "json-to-csv",
+  "category": "data",
+  "featured": true
+ },
+ {
+  "slug": "json-validator",
+  "category": "data"
+ },
+ {
+  "slug": "json-viewer",
+  "category": "data",
+  "featured": true
+ },
+ {
+  "slug": "percentile-calculator",
+  "category": "data"
+ },
+ {
+  "slug": "standard-deviation",
+  "category": "data"
+ },
+ {
+  "slug": "statistics-calculator",
+  "category": "data",
+  "featured": true
+ },
+ {
+  "slug": "tsv-to-csv",
+  "category": "data"
+ },
+ {
+  "slug": "background-generator",
+  "category": "design",
+  "featured": true
+ },
+ {
+  "slug": "border-radius",
+  "category": "design",
+  "featured": true
+ },
+ {
+  "slug": "clamp-generator",
+  "category": "design",
+  "featured": true
+ },
+ {
+  "slug": "color-blindness-simulator",
+  "category": "design",
+  "featured": true
+ },
+ {
+  "slug": "color-tools",
+  "category": "design",
+  "featured": true
+ },
+ {
+  "slug": "contrast-checker",
+  "category": "design",
+  "featured": true
+ },
+ {
+  "slug": "css-blob-generator",
+  "category": "design"
+ },
+ {
+  "slug": "css-button-generator",
+  "category": "design"
+ },
+ {
+  "slug": "css-noise-generator",
+  "category": "design"
+ },
+ {
+  "slug": "css-pattern-generator",
+  "category": "design"
+ },
+ {
+  "slug": "css-shadow",
+  "category": "design",
+  "featured": true
+ },
+ {
+  "slug": "font-inspector",
+  "category": "design",
+  "featured": true
+ },
+ {
+  "slug": "font-pairing",
+  "category": "design"
+ },
+ {
+  "slug": "glassmorphism-generator",
+  "category": "design",
+  "featured": true
+ },
+ {
+  "slug": "golden-ratio",
+  "category": "design"
+ },
+ {
+  "slug": "gradient-generator",
+  "category": "design",
+  "featured": true
+ },
+ {
+  "slug": "grid-calculator",
+  "category": "design"
+ },
+ {
+  "slug": "mesh-gradient-generator",
+  "category": "design"
+ },
+ {
+  "slug": "neo-brutalism-generator",
+  "category": "design"
+ },
+ {
+  "slug": "neumorphism-generator",
+  "category": "design"
+ },
+ {
+  "slug": "noise-texture-generator",
+  "category": "design"
+ },
+ {
+  "slug": "palette-generator",
+  "category": "design",
+  "featured": true
+ },
+ {
+  "slug": "pattern-generator",
+  "category": "design"
+ },
+ {
+  "slug": "px-to-rem",
+  "category": "design"
+ },
+ {
+  "slug": "responsive-font-calculator",
+  "category": "design"
+ },
+ {
+  "slug": "spacing-calculator",
+  "category": "design"
+ },
+ {
+  "slug": "svg-inspector",
+  "category": "design"
+ },
+ {
+  "slug": "svg-optimizer",
+  "category": "design",
+  "featured": true
+ },
+ {
+  "slug": "svg-to-png",
+  "category": "design",
+  "featured": true
+ },
+ {
+  "slug": "svg-tools",
+  "category": "design"
+ },
+ {
+  "slug": "text-shadow-generator",
+  "category": "design"
+ },
+ {
+  "slug": "type-scale",
+  "category": "design"
+ },
+ {
+  "slug": "viewport-calculator",
+  "category": "design"
+ },
+ {
+  "slug": "ascii-converter",
+  "category": "developer"
+ },
+ {
+  "slug": "ascii-table",
+  "category": "developer"
+ },
+ {
+  "slug": "base32-encoder",
+  "category": "developer"
+ },
+ {
+  "slug": "base64",
+  "category": "developer",
+  "featured": true
+ },
+ {
+  "slug": "base64-decode",
+  "category": "developer",
+  "featured": true
+ },
+ {
+  "slug": "binary-converter",
+  "category": "developer"
+ },
+ {
+  "slug": "code-point-converter",
+  "category": "developer"
+ },
+ {
+  "slug": "hex-decoder",
+  "category": "developer"
+ },
+ {
+  "slug": "hex-encoder",
+  "category": "developer"
+ },
+ {
+  "slug": "html-decode",
+  "category": "developer"
+ },
+ {
+  "slug": "html-entities",
+  "category": "developer"
+ },
+ {
+  "slug": "morse-code",
+  "category": "developer",
+  "secondaryCategories": [
+   "utilities"
+  ]
+ },
+ {
+  "slug": "octal-converter",
+  "category": "developer"
+ },
+ {
+  "slug": "rot13",
+  "category": "developer",
+  "secondaryCategories": [
+   "security"
+  ]
+ },
+ {
+  "slug": "unicode-converter",
+  "category": "developer"
+ },
+ {
+  "slug": "unicode-inspector",
+  "category": "developer"
+ },
+ {
+  "slug": "url-decoder",
+  "category": "developer"
+ },
+ {
+  "slug": "url-encoder",
+  "category": "developer",
+  "featured": true
+ },
+ {
+  "slug": "css-formatter",
+  "category": "developer",
+  "featured": true
+ },
+ {
+  "slug": "css-minifier",
+  "category": "developer"
+ },
+ {
+  "slug": "csv-to-sql",
+  "category": "developer"
+ },
+ {
+  "slug": "html-formatter",
+  "category": "developer",
+  "featured": true
+ },
+ {
+  "slug": "html-minifier",
+  "category": "developer"
+ },
+ {
+  "slug": "json-escape",
+  "category": "developer"
+ },
+ {
+  "slug": "json-flatten",
+  "category": "developer"
+ },
+ {
+  "slug": "json-minifier",
+  "category": "developer",
+  "featured": true
+ },
+ {
+  "slug": "json-path",
+  "category": "developer",
+  "featured": true
+ },
+ {
+  "slug": "json-sort-keys",
+  "category": "developer"
+ },
+ {
+  "slug": "json-to-sql",
+  "category": "developer"
+ },
+ {
+  "slug": "json-to-typescript",
+  "category": "developer",
+  "featured": true
+ },
+ {
+  "slug": "json-unescape",
+  "category": "developer"
+ },
+ {
+  "slug": "json-unflatten",
+  "category": "developer"
+ },
+ {
+  "slug": "sql-formatter",
+  "category": "developer",
+  "featured": true
+ },
+ {
+  "slug": "sql-in-clause",
+  "category": "developer"
+ },
+ {
+  "slug": "sql-insert-generator",
+  "category": "developer"
+ },
+ {
+  "slug": "sql-minifier",
+  "category": "developer"
+ },
+ {
+  "slug": "xml-formatter",
+  "category": "developer"
+ },
+ {
+  "slug": "xml-validator",
+  "category": "developer"
+ },
+ {
+  "slug": "yaml-formatter",
+  "category": "developer"
+ },
+ {
+  "slug": "yaml-json",
+  "category": "developer",
+  "featured": true
+ },
+ {
+  "slug": "axios-generator",
+  "category": "developer"
+ },
+ {
+  "slug": "cidr-splitter",
+  "category": "developer"
+ },
+ {
+  "slug": "curl-converter",
+  "category": "developer",
+  "featured": true
+ },
+ {
+  "slug": "curl-generator",
+  "category": "developer"
+ },
+ {
+  "slug": "fetch-generator",
+  "category": "developer"
+ },
+ {
+  "slug": "github-url-parser",
+  "category": "developer"
+ },
+ {
+  "slug": "http-client",
+  "category": "developer",
+  "featured": true
+ },
+ {
+  "slug": "http-headers-reference",
+  "category": "developer"
+ },
+ {
+  "slug": "http-status",
+  "category": "developer",
+  "featured": true
+ },
+ {
+  "slug": "httpie-generator",
+  "category": "developer"
+ },
+ {
+  "slug": "ip-converter",
+  "category": "developer"
+ },
+ {
+  "slug": "ip-range-to-cidr",
+  "category": "developer"
+ },
+ {
+  "slug": "ipv6-calculator",
+  "category": "developer"
+ },
+ {
+  "slug": "mime-lookup",
+  "category": "developer",
+  "featured": true
+ },
+ {
+  "slug": "query-string-builder",
+  "category": "developer"
+ },
+ {
+  "slug": "query-string-parser",
+  "category": "developer"
+ },
+ {
+  "slug": "subnet-calculator",
+  "category": "developer",
+  "featured": true
+ },
+ {
+  "slug": "url-cleaner",
+  "category": "developer"
+ },
+ {
+  "slug": "url-parser",
+  "category": "developer",
+  "featured": true
+ },
+ {
+  "slug": "utm-builder",
+  "category": "developer"
+ },
+ {
+  "slug": "utm-cleaner",
+  "category": "developer"
+ },
+ {
+  "slug": "chmod-calculator",
+  "category": "developer",
+  "featured": true
+ },
+ {
+  "slug": "conventional-commit",
+  "category": "developer"
+ },
+ {
+  "slug": "cron-helper",
+  "category": "developer",
+  "featured": true
+ },
+ {
+  "slug": "diff-checker",
+  "category": "developer",
+  "featured": true
+ },
+ {
+  "slug": "git-branch-name",
+  "category": "developer"
+ },
+ {
+  "slug": "git-commands",
+  "category": "developer"
+ },
+ {
+  "slug": "gitignore-generator",
+  "category": "developer"
+ },
+ {
+  "slug": "hash-generator",
+  "category": "developer",
+  "featured": true
+ },
+ {
+  "slug": "jwt-decoder",
+  "category": "developer",
+  "featured": true
+ },
+ {
+  "slug": "jwt-generator",
+  "category": "developer"
+ },
+ {
+  "slug": "nanoid-generator",
+  "category": "developer"
+ },
+ {
+  "slug": "regex-escape",
+  "category": "developer"
+ },
+ {
+  "slug": "regex-library",
+  "category": "developer"
+ },
+ {
+  "slug": "regex-match-extractor",
+  "category": "developer"
+ },
+ {
+  "slug": "regex-splitter",
+  "category": "developer"
+ },
+ {
+  "slug": "regex-tester",
+  "category": "developer",
+  "featured": true
+ },
+ {
+  "slug": "semver-calculator",
+  "category": "developer"
+ },
+ {
+  "slug": "semver-parser",
+  "category": "developer"
+ },
+ {
+  "slug": "timestamp-converter",
+  "category": "developer",
+  "featured": true
+ },
+ {
+  "slug": "uuid-generator",
+  "category": "developer",
+  "featured": true
+ },
+ {
+  "slug": "browser-info",
+  "category": "developer"
+ },
+ {
+  "slug": "code-to-image",
+  "category": "developer",
+  "featured": true
+ },
+ {
+  "slug": "css-playground",
+  "category": "developer"
+ },
+ {
+  "slug": "html-playground",
+  "category": "developer",
+  "featured": true
+ },
+ {
+  "slug": "javascript-playground",
+  "category": "developer",
+  "featured": true
+ },
+ {
+  "slug": "keyboard-tester",
+  "category": "developer"
+ },
+ {
+  "slug": "mock-csv",
+  "category": "developer"
+ },
+ {
+  "slug": "mock-data-generator",
+  "category": "developer",
+  "featured": true
+ },
+ {
+  "slug": "mock-json",
+  "category": "developer"
+ },
+ {
+  "slug": "user-agent",
+  "category": "developer"
+ },
+ {
+  "slug": "batch-images",
+  "category": "files",
+  "featured": true
+ },
+ {
+  "slug": "batch-rename",
+  "category": "files",
+  "featured": true
+ },
+ {
+  "slug": "duplicate-files",
+  "category": "files"
+ },
+ {
+  "slug": "file-compare",
+  "category": "files"
+ },
+ {
+  "slug": "file-inspector",
+  "category": "files",
+  "featured": true
+ },
+ {
+  "slug": "file-size-analyzer",
+  "category": "files"
+ },
+ {
+  "slug": "file-type-detector",
+  "category": "files",
+  "featured": true
+ },
+ {
+  "slug": "folder-inspector",
+  "category": "files"
+ },
+ {
+  "slug": "hex-viewer",
+  "category": "files",
+  "featured": true
+ },
+ {
+  "slug": "zip-browser",
+  "category": "files",
+  "featured": true
+ },
+ {
+  "slug": "zip-create",
+  "category": "files"
+ },
+ {
+  "slug": "zip-tool",
+  "category": "files"
+ },
+ {
+  "slug": "avif-to-jpg",
+  "category": "images"
+ },
+ {
+  "slug": "avif-to-png",
+  "category": "images"
+ },
+ {
+  "slug": "batch-compress",
+  "category": "images"
+ },
+ {
+  "slug": "batch-convert",
+  "category": "images",
+  "featured": true
+ },
+ {
+  "slug": "batch-crop",
+  "category": "images"
+ },
+ {
+  "slug": "batch-resize",
+  "category": "images"
+ },
+ {
+  "slug": "batch-rotate",
+  "category": "images"
+ },
+ {
+  "slug": "bmp-to-png",
+  "category": "images"
+ },
+ {
+  "slug": "circle-crop",
+  "category": "images"
+ },
+ {
+  "slug": "gif-maker",
+  "category": "images",
+  "featured": true
+ },
+ {
+  "slug": "gif-to-png",
+  "category": "images"
+ },
+ {
+  "slug": "image-compress",
+  "category": "images",
+  "featured": true
+ },
+ {
+  "slug": "image-convert",
+  "category": "images",
+  "featured": true
+ },
+ {
+  "slug": "image-crop",
+  "category": "images",
+  "featured": true
+ },
+ {
+  "slug": "image-dimensions",
+  "category": "images"
+ },
+ {
+  "slug": "image-flip",
+  "category": "images"
+ },
+ {
+  "slug": "image-optimizer",
+  "category": "images"
+ },
+ {
+  "slug": "image-resize",
+  "category": "images",
+  "featured": true
+ },
+ {
+  "slug": "image-rotate",
+  "category": "images"
+ },
+ {
+  "slug": "image-split",
+  "category": "images"
+ },
+ {
+  "slug": "image-to-base64",
+  "category": "images"
+ },
+ {
+  "slug": "image-to-ico",
+  "category": "images",
+  "featured": true
+ },
+ {
+  "slug": "image-transform",
+  "category": "images"
+ },
+ {
+  "slug": "image-viewer",
+  "category": "images",
+  "featured": true
+ },
+ {
+  "slug": "jpg-to-png",
+  "category": "images"
+ },
+ {
+  "slug": "jpg-to-webp",
+  "category": "images"
+ },
+ {
+  "slug": "png-to-jpg",
+  "category": "images"
+ },
+ {
+  "slug": "png-to-webp",
+  "category": "images"
+ },
+ {
+  "slug": "rounded-corners",
+  "category": "images"
+ },
+ {
+  "slug": "sprite-sheet-generator",
+  "category": "images"
+ },
+ {
+  "slug": "webp-to-jpg",
+  "category": "images"
+ },
+ {
+  "slug": "webp-to-png",
+  "category": "images"
+ },
+ {
+  "slug": "blur-image",
+  "category": "images",
+  "featured": true
+ },
+ {
+  "slug": "color-extractor",
+  "category": "images",
+  "featured": true
+ },
+ {
+  "slug": "colorize-image",
+  "category": "images"
+ },
+ {
+  "slug": "duotone-generator",
+  "category": "images"
+ },
+ {
+  "slug": "edge-detection",
+  "category": "images"
+ },
+ {
+  "slug": "emboss-image",
+  "category": "images"
+ },
+ {
+  "slug": "film-grain",
+  "category": "images"
+ },
+ {
+  "slug": "gamma-correction",
+  "category": "images"
+ },
+ {
+  "slug": "grayscale-image",
+  "category": "images"
+ },
+ {
+  "slug": "green-screen-remover",
+  "category": "images"
+ },
+ {
+  "slug": "halftone-generator",
+  "category": "images"
+ },
+ {
+  "slug": "hue-shift",
+  "category": "images"
+ },
+ {
+  "slug": "image-color-blindness",
+  "category": "images"
+ },
+ {
+  "slug": "image-effects",
+  "category": "images"
+ },
+ {
+  "slug": "image-filters",
+  "category": "images",
+  "featured": true
+ },
+ {
+  "slug": "image-palette",
+  "category": "images"
+ },
+ {
+  "slug": "image-pixelate",
+  "category": "images"
+ },
+ {
+  "slug": "invert-image",
+  "category": "images"
+ },
+ {
+  "slug": "photo-to-sketch",
+  "category": "images",
+  "featured": true
+ },
+ {
+  "slug": "pixel-art-maker",
+  "category": "images",
+  "featured": true
+ },
+ {
+  "slug": "posterize-image",
+  "category": "images"
+ },
+ {
+  "slug": "remove-background",
+  "category": "images",
+  "featured": true
+ },
+ {
+  "slug": "remove-white-background",
+  "category": "images"
+ },
+ {
+  "slug": "sepia-filter",
+  "category": "images"
+ },
+ {
+  "slug": "sharpen-image",
+  "category": "images"
+ },
+ {
+  "slug": "signature-extractor",
+  "category": "images",
+  "featured": true
+ },
+ {
+  "slug": "solarize-image",
+  "category": "images"
+ },
+ {
+  "slug": "threshold-image",
+  "category": "images"
+ },
+ {
+  "slug": "vignette-effect",
+  "category": "images"
+ },
+ {
+  "slug": "add-caption",
+  "category": "images"
+ },
+ {
+  "slug": "add-text-to-image",
+  "category": "images",
+  "featured": true
+ },
+ {
+  "slug": "app-icon-generator",
+  "category": "images",
+  "featured": true
+ },
+ {
+  "slug": "browser-mockup",
+  "category": "images",
+  "featured": true
+ },
+ {
+  "slug": "contact-sheet",
+  "category": "images"
+ },
+ {
+  "slug": "favicon-generator",
+  "category": "images",
+  "featured": true
+ },
+ {
+  "slug": "image-border",
+  "category": "images"
+ },
+ {
+  "slug": "image-combine",
+  "category": "images",
+  "featured": true
+ },
+ {
+  "slug": "image-compare",
+  "category": "images",
+  "featured": true
+ },
+ {
+  "slug": "image-metadata",
+  "category": "images",
+  "featured": true
+ },
+ {
+  "slug": "image-redact",
+  "category": "images",
+  "featured": true
+ },
+ {
+  "slug": "image-to-ascii",
+  "category": "images"
+ },
+ {
+  "slug": "image-watermark",
+  "category": "images"
+ },
+ {
+  "slug": "laptop-mockup",
+  "category": "images"
+ },
+ {
+  "slug": "macos-window-frame",
+  "category": "images"
+ },
+ {
+  "slug": "meme-generator",
+  "category": "images",
+  "featured": true
+ },
+ {
+  "slug": "phone-mockup",
+  "category": "images"
+ },
+ {
+  "slug": "photo-editor",
+  "category": "images",
+  "featured": true
+ },
+ {
+  "slug": "placeholder-image",
+  "category": "images"
+ },
+ {
+  "slug": "remove-metadata",
+  "category": "images",
+  "featured": true
+ },
+ {
+  "slug": "screenshot-stitch-horizontal",
+  "category": "images"
+ },
+ {
+  "slug": "screenshot-stitch-vertical",
+  "category": "images"
+ },
+ {
+  "slug": "screenshot-studio",
+  "category": "images",
+  "featured": true
+ },
+ {
+  "slug": "text-favicon",
+  "category": "images"
+ },
+ {
+  "slug": "windows-window-frame",
+  "category": "images"
+ },
+ {
+  "slug": "audio-converter",
+  "category": "media",
+  "featured": true
+ },
+ {
+  "slug": "audio-fade",
+  "category": "media"
+ },
+ {
+  "slug": "audio-inspector",
+  "category": "media",
+  "featured": true
+ },
+ {
+  "slug": "audio-joiner",
+  "category": "media"
+ },
+ {
+  "slug": "audio-pitch",
+  "category": "media"
+ },
+ {
+  "slug": "audio-spectrogram",
+  "category": "media",
+  "featured": true
+ },
+ {
+  "slug": "audio-speed",
+  "category": "media"
+ },
+ {
+  "slug": "audio-tempo",
+  "category": "media"
+ },
+ {
+  "slug": "audio-trimmer",
+  "category": "media",
+  "featured": true
+ },
+ {
+  "slug": "audio-volume",
+  "category": "media"
+ },
+ {
+  "slug": "audio-waveform",
+  "category": "media"
+ },
+ {
+  "slug": "binaural-beats",
+  "category": "media"
+ },
+ {
+  "slug": "dtmf-generator",
+  "category": "media"
+ },
+ {
+  "slug": "extract-audio",
+  "category": "media",
+  "featured": true
+ },
+ {
+  "slug": "frequency-sweep",
+  "category": "media"
+ },
+ {
+  "slug": "metronome",
+  "category": "media"
+ },
+ {
+  "slug": "noise-generator",
+  "category": "media"
+ },
+ {
+  "slug": "normalize-audio",
+  "category": "media"
+ },
+ {
+  "slug": "remove-silence",
+  "category": "media"
+ },
+ {
+  "slug": "reverse-audio",
+  "category": "media"
+ },
+ {
+  "slug": "stereo-to-mono",
+  "category": "media"
+ },
+ {
+  "slug": "tone-generator",
+  "category": "media",
+  "featured": true
+ },
+ {
+  "slug": "voice-recorder",
+  "category": "media",
+  "featured": true
+ },
+ {
+  "slug": "gif-frames",
+  "category": "media",
+  "featured": true
+ },
+ {
+  "slug": "gif-maker-media",
+  "category": "media",
+  "featured": true
+ },
+ {
+  "slug": "mute-video",
+  "category": "media"
+ },
+ {
+  "slug": "screen-recorder",
+  "category": "media",
+  "featured": true
+ },
+ {
+  "slug": "video-compress",
+  "category": "media",
+  "featured": true
+ },
+ {
+  "slug": "video-converter",
+  "category": "media"
+ },
+ {
+  "slug": "video-crop",
+  "category": "media"
+ },
+ {
+  "slug": "video-frames",
+  "category": "media"
+ },
+ {
+  "slug": "video-inspector",
+  "category": "media",
+  "featured": true
+ },
+ {
+  "slug": "video-resize",
+  "category": "media"
+ },
+ {
+  "slug": "video-rotate",
+  "category": "media"
+ },
+ {
+  "slug": "video-speed",
+  "category": "media"
+ },
+ {
+  "slug": "video-thumbnails",
+  "category": "media"
+ },
+ {
+  "slug": "video-to-gif",
+  "category": "media",
+  "featured": true
+ },
+ {
+  "slug": "video-trim",
+  "category": "media",
+  "featured": true
+ },
+ {
+  "slug": "webcam-photo",
+  "category": "media"
+ },
+ {
+  "slug": "webcam-recorder",
+  "category": "media"
+ },
+ {
+  "slug": "pdf-booklet",
+  "category": "pdf"
+ },
+ {
+  "slug": "pdf-crop",
+  "category": "pdf",
+  "featured": true
+ },
+ {
+  "slug": "pdf-delete-blank",
+  "category": "pdf"
+ },
+ {
+  "slug": "pdf-delete-pages",
+  "category": "pdf",
+  "featured": true
+ },
+ {
+  "slug": "pdf-duplicate",
+  "category": "pdf"
+ },
+ {
+  "slug": "pdf-extract",
+  "category": "pdf",
+  "featured": true
+ },
+ {
+  "slug": "pdf-extract-odd-even",
+  "category": "pdf"
+ },
+ {
+  "slug": "pdf-flatten",
+  "category": "pdf",
+  "featured": true
+ },
+ {
+  "slug": "pdf-interleave",
+  "category": "pdf"
+ },
+ {
+  "slug": "pdf-margins",
+  "category": "pdf"
+ },
+ {
+  "slug": "pdf-merge",
+  "category": "pdf",
+  "featured": true
+ },
+ {
+  "slug": "pdf-n-up",
+  "category": "pdf"
+ },
+ {
+  "slug": "pdf-organizer",
+  "category": "pdf",
+  "featured": true
+ },
+ {
+  "slug": "pdf-reorder",
+  "category": "pdf"
+ },
+ {
+  "slug": "pdf-resize",
+  "category": "pdf"
+ },
+ {
+  "slug": "pdf-reverse",
+  "category": "pdf"
+ },
+ {
+  "slug": "pdf-rotate",
+  "category": "pdf",
+  "featured": true
+ },
+ {
+  "slug": "pdf-split",
+  "category": "pdf",
+  "featured": true
+ },
+ {
+  "slug": "pdf-to-images",
+  "category": "pdf",
+  "featured": true
+ },
+ {
+  "slug": "pdf-to-png",
+  "category": "pdf",
+  "featured": true
+ },
+ {
+  "slug": "pdf-to-jpg",
+  "category": "pdf",
+  "featured": true
+ },
+ {
+  "slug": "pdf-to-webp",
+  "category": "pdf"
+ },
+ {
+  "slug": "pdf-screenshot",
+  "category": "pdf"
+ },
+ {
+  "slug": "pdf-images",
+  "category": "pdf"
+ },
+ {
+  "slug": "pdf-to-text",
+  "category": "pdf",
+  "featured": true
+ },
+ {
+  "slug": "pdf-to-html",
+  "category": "pdf"
+ },
+ {
+  "slug": "images-to-pdf",
+  "category": "pdf",
+  "secondaryCategories": [
+   "images"
+  ],
+  "featured": true
+ },
+ {
+  "slug": "text-to-pdf",
+  "category": "pdf",
+  "secondaryCategories": [
+   "text"
+  ]
+ },
+ {
+  "slug": "markdown-to-pdf",
+  "category": "pdf",
+  "secondaryCategories": [
+   "text"
+  ],
+  "featured": true
+ },
+ {
+  "slug": "html-to-pdf",
+  "category": "pdf",
+  "secondaryCategories": [
+   "developer"
+  ]
+ },
+ {
+  "slug": "docx-to-pdf",
+  "category": "pdf"
+ },
+ {
+  "slug": "pptx-to-pdf",
+  "category": "pdf"
+ },
+ {
+  "slug": "pdf-attachments",
+  "category": "pdf"
+ },
+ {
+  "slug": "pdf-change-password",
+  "category": "pdf"
+ },
+ {
+  "slug": "pdf-color-space",
+  "category": "pdf"
+ },
+ {
+  "slug": "pdf-compare",
+  "category": "pdf",
+  "featured": true
+ },
+ {
+  "slug": "pdf-compress",
+  "category": "pdf",
+  "featured": true
+ },
+ {
+  "slug": "pdf-fonts",
+  "category": "pdf"
+ },
+ {
+  "slug": "pdf-inspector",
+  "category": "pdf",
+  "featured": true
+ },
+ {
+  "slug": "pdf-page-counter",
+  "category": "pdf"
+ },
+ {
+  "slug": "pdf-page-dimensions",
+  "category": "pdf"
+ },
+ {
+  "slug": "pdf-presentation",
+  "category": "pdf",
+  "featured": true
+ },
+ {
+  "slug": "pdf-protect",
+  "category": "pdf",
+  "featured": true
+ },
+ {
+  "slug": "pdf-remove-metadata",
+  "category": "pdf",
+  "featured": true
+ },
+ {
+  "slug": "pdf-restrict",
+  "category": "pdf"
+ },
+ {
+  "slug": "pdf-size-analyzer",
+  "category": "pdf"
+ },
+ {
+  "slug": "pdf-structure",
+  "category": "pdf"
+ },
+ {
+  "slug": "pdf-unlock",
+  "category": "pdf",
+  "featured": true
+ },
+ {
+  "slug": "pdf-version",
+  "category": "pdf"
+ },
+ {
+  "slug": "pdf-viewer",
+  "category": "pdf",
+  "featured": true
+ },
+ {
+  "slug": "pdf-word-counter",
+  "category": "pdf"
+ },
+ {
+  "slug": "pdf-add-date",
+  "category": "pdf"
+ },
+ {
+  "slug": "pdf-annotate",
+  "category": "pdf",
+  "featured": true
+ },
+ {
+  "slug": "pdf-bates",
+  "category": "pdf"
+ },
+ {
+  "slug": "pdf-editor",
+  "category": "pdf",
+  "featured": true
+ },
+ {
+  "slug": "pdf-header-footer",
+  "category": "pdf"
+ },
+ {
+  "slug": "pdf-page-numbers",
+  "category": "pdf",
+  "featured": true
+ },
+ {
+  "slug": "pdf-redact",
+  "category": "pdf",
+  "featured": true
+ },
+ {
+  "slug": "pdf-sign",
+  "category": "pdf",
+  "featured": true
+ },
+ {
+  "slug": "pdf-studio",
+  "category": "pdf",
+  "featured": true
+ },
+ {
+  "slug": "pdf-watermark",
+  "category": "pdf",
+  "featured": true
+ },
+ {
+  "slug": "decrypt-file",
+  "category": "security"
+ },
+ {
+  "slug": "decrypt-text",
+  "category": "security"
+ },
+ {
+  "slug": "encrypt-file",
+  "category": "security",
+  "featured": true
+ },
+ {
+  "slug": "encrypt-text",
+  "category": "security",
+  "featured": true
+ },
+ {
+  "slug": "exif-remover",
+  "category": "security",
+  "secondaryCategories": [
+   "images"
+  ],
+  "featured": true
+ },
+ {
+  "slug": "exif-viewer",
+  "category": "security",
+  "secondaryCategories": [
+   "images"
+  ],
+  "featured": true
+ },
+ {
+  "slug": "file-hash",
+  "category": "security",
+  "secondaryCategories": [
+   "files"
+  ],
+  "featured": true
+ },
+ {
+  "slug": "jwt-inspect",
+  "category": "security",
+  "secondaryCategories": [
+   "developer"
+  ],
+  "featured": true
+ },
+ {
+  "slug": "key-pair-generator",
+  "category": "security",
+  "featured": true
+ },
+ {
+  "slug": "passphrase-generator",
+  "category": "security"
+ },
+ {
+  "slug": "password-generator",
+  "category": "security",
+  "featured": true
+ },
+ {
+  "slug": "pin-generator",
+  "category": "security"
+ },
+ {
+  "slug": "random-base64",
+  "category": "security"
+ },
+ {
+  "slug": "random-hex",
+  "category": "security"
+ },
+ {
+  "slug": "random-string",
+  "category": "security"
+ },
+ {
+  "slug": "rsa-key-generator",
+  "category": "security"
+ },
+ {
+  "slug": "secret-generator",
+  "category": "security"
+ },
+ {
+  "slug": "ssh-key-generator",
+  "category": "security",
+  "secondaryCategories": [
+   "developer"
+  ],
+  "featured": true
+ },
+ {
+  "slug": "text-redactor",
+  "category": "security",
+  "secondaryCategories": [
+   "text"
+  ],
+  "featured": true
+ },
+ {
+  "slug": "totp-generator",
+  "category": "security",
+  "featured": true
+ },
+ {
+  "slug": "instagram-post-image",
+  "category": "social",
+  "secondaryCategories": [
+   "design",
+   "images"
+  ],
+  "featured": true
+ },
+ {
+  "slug": "instagram-story-image",
+  "category": "social",
+  "secondaryCategories": [
+   "design",
+   "images"
+  ]
+ },
+ {
+  "slug": "linkedin-banner-image",
+  "category": "social",
+  "secondaryCategories": [
+   "design",
+   "images"
+  ]
+ },
+ {
+  "slug": "linkedin-post-image",
+  "category": "social",
+  "secondaryCategories": [
+   "design",
+   "images"
+  ]
+ },
+ {
+  "slug": "og-image-maker",
+  "category": "social",
+  "secondaryCategories": [
+   "design",
+   "developer"
+  ],
+  "featured": true
+ },
+ {
+  "slug": "profile-picture-maker",
+  "category": "social",
+  "secondaryCategories": [
+   "images",
+   "design"
+  ],
+  "featured": true
+ },
+ {
+  "slug": "social-image-maker",
+  "category": "social",
+  "secondaryCategories": [
+   "design",
+   "images"
+  ]
+ },
+ {
+  "slug": "social-image-resizer",
+  "category": "social",
+  "secondaryCategories": [
+   "images",
+   "files"
+  ],
+  "featured": true
+ },
+ {
+  "slug": "x-header-image",
+  "category": "social",
+  "secondaryCategories": [
+   "design",
+   "images"
+  ]
+ },
+ {
+  "slug": "x-post-image",
+  "category": "social",
+  "secondaryCategories": [
+   "design",
+   "images"
+  ]
+ },
+ {
+  "slug": "youtube-banner-image",
+  "category": "social",
+  "secondaryCategories": [
+   "design",
+   "images"
+  ]
+ },
+ {
+  "slug": "youtube-thumbnail-image",
+  "category": "social",
+  "secondaryCategories": [
+   "design",
+   "images"
+  ],
+  "featured": true
+ },
+ {
+  "slug": "caption-formatter",
+  "category": "social",
+  "secondaryCategories": [
+   "text"
+  ]
+ },
+ {
+  "slug": "hashtag-formatter",
+  "category": "social",
+  "secondaryCategories": [
+   "text"
+  ]
+ },
+ {
+  "slug": "line-break-formatter",
+  "category": "social",
+  "secondaryCategories": [
+   "text"
+  ]
+ },
+ {
+  "slug": "social-character-counter",
+  "category": "social",
+  "secondaryCategories": [
+   "text"
+  ],
+  "featured": true
+ },
+ {
+  "slug": "thread-splitter",
+  "category": "social",
+  "secondaryCategories": [
+   "text"
+  ],
+  "featured": true
+ },
+ {
+  "slug": "camel-case",
+  "category": "text"
+ },
+ {
+  "slug": "case-converter",
+  "category": "text",
+  "featured": true
+ },
+ {
+  "slug": "constant-case",
+  "category": "text"
+ },
+ {
+  "slug": "dot-case",
+  "category": "text"
+ },
+ {
+  "slug": "kebab-case",
+  "category": "text"
+ },
+ {
+  "slug": "lowercase",
+  "category": "text"
+ },
+ {
+  "slug": "pascal-case",
+  "category": "text"
+ },
+ {
+  "slug": "path-case",
+  "category": "text"
+ },
+ {
+  "slug": "sentence-case",
+  "category": "text"
+ },
+ {
+  "slug": "slug-generator",
+  "category": "text",
+  "secondaryCategories": [
+   "developer"
+  ],
+  "featured": true
+ },
+ {
+  "slug": "snake-case",
+  "category": "text"
+ },
+ {
+  "slug": "title-case",
+  "category": "text"
+ },
+ {
+  "slug": "uppercase",
+  "category": "text"
+ },
+ {
+  "slug": "bold-text-generator",
+  "category": "text",
+  "secondaryCategories": [
+   "social"
+  ],
+  "featured": true
+ },
+ {
+  "slug": "bubble-text",
+  "category": "text",
+  "secondaryCategories": [
+   "social"
+  ]
+ },
+ {
+  "slug": "cursive-text-generator",
+  "category": "text",
+  "secondaryCategories": [
+   "social"
+  ]
+ },
+ {
+  "slug": "fancy-text-generator",
+  "category": "text",
+  "secondaryCategories": [
+   "social"
+  ],
+  "featured": true
+ },
+ {
+  "slug": "fancy-to-plain-text",
+  "category": "text"
+ },
+ {
+  "slug": "italic-text-generator",
+  "category": "text",
+  "secondaryCategories": [
+   "social"
+  ]
+ },
+ {
+  "slug": "small-caps-text",
+  "category": "text",
+  "secondaryCategories": [
+   "social"
+  ]
+ },
+ {
+  "slug": "strikethrough-text",
+  "category": "text",
+  "secondaryCategories": [
+   "social"
+  ]
+ },
+ {
+  "slug": "upside-down-text",
+  "category": "text",
+  "secondaryCategories": [
+   "social"
+  ]
+ },
+ {
+  "slug": "character-counter",
+  "category": "text",
+  "featured": true
+ },
+ {
+  "slug": "word-counter",
+  "category": "text",
+  "featured": true
+ },
+ {
+  "slug": "sentence-counter",
+  "category": "text"
+ },
+ {
+  "slug": "paragraph-counter",
+  "category": "text"
+ },
+ {
+  "slug": "line-counter",
+  "category": "text"
+ },
+ {
+  "slug": "reading-time",
+  "category": "text",
+  "featured": true
+ },
+ {
+  "slug": "text-analyzer",
+  "category": "text",
+  "featured": true
+ },
+ {
+  "slug": "duplicate-word-finder",
+  "category": "text"
+ },
+ {
+  "slug": "repeated-phrase-finder",
+  "category": "text"
+ },
+ {
+  "slug": "whitespace-visualizer",
+  "category": "text"
+ },
+ {
+  "slug": "extract-emails",
+  "category": "text",
+  "featured": true
+ },
+ {
+  "slug": "extract-hashtags",
+  "category": "text",
+  "secondaryCategories": [
+   "social"
+  ]
+ },
+ {
+  "slug": "extract-mentions",
+  "category": "text",
+  "secondaryCategories": [
+   "social"
+  ]
+ },
+ {
+  "slug": "extract-numbers",
+  "category": "text"
+ },
+ {
+  "slug": "extract-phone-numbers",
+  "category": "text"
+ },
+ {
+  "slug": "extract-urls",
+  "category": "text",
+  "featured": true
+ },
+ {
+  "slug": "find-replace",
+  "category": "text",
+  "featured": true
+ },
+ {
+  "slug": "line-numbers",
+  "category": "text"
+ },
+ {
+  "slug": "lorem-ipsum",
+  "category": "text"
+ },
+ {
+  "slug": "remove-duplicate-lines",
+  "category": "text"
+ },
+ {
+  "slug": "remove-empty-lines",
+  "category": "text"
+ },
+ {
+  "slug": "remove-extra-spaces",
+  "category": "text"
+ },
+ {
+  "slug": "reverse-lines",
+  "category": "text"
+ },
+ {
+  "slug": "shuffle-lines",
+  "category": "text"
+ },
+ {
+  "slug": "smart-quotes",
+  "category": "text"
+ },
+ {
+  "slug": "sort-lines",
+  "category": "text"
+ },
+ {
+  "slug": "strip-html-tags",
+  "category": "text"
+ },
+ {
+  "slug": "text-cleaner",
+  "category": "text"
+ },
+ {
+  "slug": "text-diff",
+  "category": "text",
+  "featured": true
+ },
+ {
+  "slug": "trim-whitespace",
+  "category": "text"
+ },
+ {
+  "slug": "html-to-markdown",
+  "category": "text",
+  "secondaryCategories": [
+   "developer"
+  ]
+ },
+ {
+  "slug": "latex-editor",
+  "category": "text",
+  "secondaryCategories": [
+   "developer"
+  ],
+  "featured": true
+ },
+ {
+  "slug": "markdown-diff",
+  "category": "text"
+ },
+ {
+  "slug": "markdown-editor",
+  "category": "text",
+  "secondaryCategories": [
+   "developer"
+  ],
+  "featured": true
+ },
+ {
+  "slug": "markdown-formatter",
+  "category": "text"
+ },
+ {
+  "slug": "markdown-link-extractor",
+  "category": "text"
+ },
+ {
+  "slug": "markdown-preview",
+  "category": "text"
+ },
+ {
+  "slug": "markdown-to-html",
+  "category": "text",
+  "secondaryCategories": [
+   "developer"
+  ]
+ },
+ {
+  "slug": "markdown-toc",
+  "category": "text"
+ },
+ {
+  "slug": "area-converter",
+  "category": "utilities"
+ },
+ {
+  "slug": "bytes-converter",
+  "category": "utilities",
+  "featured": true
+ },
+ {
+  "slug": "dpi-calculator",
+  "category": "utilities",
+  "featured": true
+ },
+ {
+  "slug": "length-converter",
+  "category": "utilities"
+ },
+ {
+  "slug": "number-base-converter",
+  "category": "utilities",
+  "featured": true
+ },
+ {
+  "slug": "resolution-calculator",
+  "category": "utilities",
+  "featured": true
+ },
+ {
+  "slug": "speed-converter",
+  "category": "utilities"
+ },
+ {
+  "slug": "temperature-converter",
+  "category": "utilities",
+  "featured": true
+ },
+ {
+  "slug": "unit-converter",
+  "category": "utilities",
+  "featured": true
+ },
+ {
+  "slug": "volume-converter",
+  "category": "utilities"
+ },
+ {
+  "slug": "weight-converter",
+  "category": "utilities"
+ },
+ {
+  "slug": "aspect-ratio",
+  "category": "utilities"
+ },
+ {
+  "slug": "average-calculator",
+  "category": "utilities"
+ },
+ {
+  "slug": "bmi-calculator",
+  "category": "utilities",
+  "featured": true
+ },
+ {
+  "slug": "calorie-calculator",
+  "category": "utilities"
+ },
+ {
+  "slug": "exponent-calculator",
+  "category": "utilities"
+ },
+ {
+  "slug": "factorial-calculator",
+  "category": "utilities"
+ },
+ {
+  "slug": "fraction-calculator",
+  "category": "utilities",
+  "featured": true
+ },
+ {
+  "slug": "gcd-lcm",
+  "category": "utilities"
+ },
+ {
+  "slug": "logarithm-calculator",
+  "category": "utilities"
+ },
+ {
+  "slug": "modulo-calculator",
+  "category": "utilities"
+ },
+ {
+  "slug": "number-to-words",
+  "category": "utilities"
+ },
+ {
+  "slug": "pace-calculator",
+  "category": "utilities"
+ },
+ {
+  "slug": "percentage-calculator",
+  "category": "utilities",
+  "featured": true
+ },
+ {
+  "slug": "percentage-change",
+  "category": "utilities"
+ },
+ {
+  "slug": "prime-checker",
+  "category": "utilities"
+ },
+ {
+  "slug": "proportion-calculator",
+  "category": "utilities"
+ },
+ {
+  "slug": "quadratic-solver",
+  "category": "utilities",
+  "featured": true
+ },
+ {
+  "slug": "ratio-calculator",
+  "category": "utilities"
+ },
+ {
+  "slug": "roman-numerals",
+  "category": "utilities"
+ },
+ {
+  "slug": "scientific-calculator",
+  "category": "utilities",
+  "featured": true
+ },
+ {
+  "slug": "scientific-calculator-pro",
+  "category": "utilities",
+  "featured": true
+ },
+ {
+  "slug": "weighted-average",
+  "category": "utilities"
+ },
+ {
+  "slug": "amount-in-words",
+  "category": "utilities",
+  "featured": true
+ },
+ {
+  "slug": "cagr-calculator",
+  "category": "utilities"
+ },
+ {
+  "slug": "compound-interest",
+  "category": "utilities",
+  "featured": true
+ },
+ {
+  "slug": "discount-calculator",
+  "category": "utilities"
+ },
+ {
+  "slug": "electricity-cost-calculator",
+  "category": "utilities"
+ },
+ {
+  "slug": "emi-calculator",
+  "category": "utilities",
+  "featured": true
+ },
+ {
+  "slug": "fuel-cost-calculator",
+  "category": "utilities"
+ },
+ {
+  "slug": "inflation-calculator",
+  "category": "utilities"
+ },
+ {
+  "slug": "loan-calculator",
+  "category": "utilities",
+  "featured": true
+ },
+ {
+  "slug": "mortgage-calculator",
+  "category": "utilities",
+  "featured": true
+ },
+ {
+  "slug": "rule-of-72",
+  "category": "utilities"
+ },
+ {
+  "slug": "savings-goal",
+  "category": "utilities"
+ },
+ {
+  "slug": "simple-interest",
+  "category": "utilities"
+ },
+ {
+  "slug": "sip-calculator",
+  "category": "utilities",
+  "featured": true
+ },
+ {
+  "slug": "split-bill",
+  "category": "utilities"
+ },
+ {
+  "slug": "tip-calculator",
+  "category": "utilities",
+  "featured": true
+ },
+ {
+  "slug": "unit-price",
+  "category": "utilities"
+ },
+ {
+  "slug": "vat-calculator",
+  "category": "utilities",
+  "featured": true
+ },
+ {
+  "slug": "add-days",
+  "category": "utilities"
+ },
+ {
+  "slug": "age-calculator",
+  "category": "utilities",
+  "featured": true
+ },
+ {
+  "slug": "barcode-generator",
+  "category": "utilities",
+  "featured": true
+ },
+ {
+  "slug": "countdown-timer",
+  "category": "utilities"
+ },
+ {
+  "slug": "date-difference",
+  "category": "utilities",
+  "featured": true
+ },
+ {
+  "slug": "dice-roller",
+  "category": "utilities",
+  "featured": true
+ },
+ {
+  "slug": "duration-calculator",
+  "category": "utilities"
+ },
+ {
+  "slug": "ean-barcode",
+  "category": "utilities"
+ },
+ {
+  "slug": "iso-8601-formatter",
+  "category": "utilities"
+ },
+ {
+  "slug": "pomodoro-timer",
+  "category": "utilities",
+  "featured": true
+ },
+ {
+  "slug": "qr-generator",
+  "category": "utilities",
+  "featured": true
+ },
+ {
+  "slug": "qr-scanner",
+  "category": "utilities",
+  "featured": true
+ },
+ {
+  "slug": "random-color",
+  "category": "utilities"
+ },
+ {
+  "slug": "random-name",
+  "category": "utilities"
+ },
+ {
+  "slug": "random-number",
+  "category": "utilities",
+  "featured": true
+ },
+ {
+  "slug": "random-picker",
+  "category": "utilities"
+ },
+ {
+  "slug": "relative-time",
+  "category": "utilities"
+ },
+ {
+  "slug": "stopwatch",
+  "category": "utilities",
+  "featured": true
+ },
+ {
+  "slug": "time-calculator",
+  "category": "utilities"
+ },
+ {
+  "slug": "timer",
+  "category": "utilities",
+  "featured": true
+ },
+ {
+  "slug": "timezone-converter",
+  "category": "utilities",
+  "featured": true
+ },
+ {
+  "slug": "unix-timestamp",
+  "category": "utilities",
+  "featured": true
+ },
+ {
+  "slug": "upc-barcode",
+  "category": "utilities"
+ },
+ {
+  "slug": "vcard-qr",
+  "category": "utilities"
+ },
+ {
+  "slug": "week-number",
+  "category": "utilities"
+ },
+ {
+  "slug": "wifi-qr",
+  "category": "utilities",
+  "featured": true
+ },
+ {
+  "slug": "working-days",
+  "category": "utilities"
+ },
+ {
+  "slug": "world-clock",
+  "category": "utilities",
+  "featured": true
+ }
+]

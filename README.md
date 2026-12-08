@@ -31,7 +31,8 @@ Dont buy me a coffee instead [follow me on X](https://x.com/arorabuilds)
 - **22 Locales with Automatic RTL**:
   - Supports English (`en`) plus 21 localized languages (`zh`, `ja`, `es`, `fr`, `de`, `hi`, `pt`, `ru`, `te`, `ta`, `pl`, `nl`, `kn`, `vi`, `id`, `ur`, `bho`, `mai`, `ko`, `bn`, `ar`), including automatic right-to-left (`dir="rtl"`) mirroring for Arabic (`ar`) and Urdu (`ur`).
 - **Dual Target (Web + Chrome MV3 Extension)**:
-  - Built from a single clean-room codebase in `clean-app/` with zero external CDNs, zero inline `<script>` tags, zero `blob:` workers, and zero extension permissions declared in `manifest.json`.
+  - Built from a single clean-room codebase in `clean-app/`: the website is a **Next.js (App Router)** app, the Chrome extension is built from the same components with **Vite**.
+  - Zero external CDNs and zero uploads on both targets; the extension additionally ships zero inline `<script>` tags, zero `blob:` workers, and zero extension permissions in `manifest.json`.
 
 ---
 
@@ -39,20 +40,33 @@ Dont buy me a coffee instead [follow me on X](https://x.com/arorabuilds)
 
 ```text
 clean-app/
+├── app/                     # Next.js App Router (website)
+│   ├── [locale]/            # layout (html lang/dir, providers, app chrome), home, categories,
+│   │                        # tools/[slug], static pages, not-found — English URLs are unprefixed
+│   ├── _components/         # Client providers + client boundary for shared page views
+│   ├── sitemap.ts           # sitemap.xml with hreflang alternates for all 22 locales
+│   └── robots.ts
+├── next.config.ts           # trailing slashes, /en ↔ unprefixed rewrites/redirects, aliases
+├── vite.config.ts           # Chrome extension build only (entry: src/ext/main.tsx)
 ├── ext/                     # Chrome Manifest V3 manifest.json & background service worker
-├── public/                  # Static icons, manifest, sandboxed playground.html, staged pdfjs/ & tex/
+├── public/                  # Static icons, sw.js, sandboxed playground.html, staged pdfjs/ & tex/
 ├── scripts/
+│   ├── generate-registries.mjs  # Indexes tool batches & tool metadata (+ server-safe tool catalog)
+│   ├── patch-siglum.mjs         # postinstall patch for @siglum/engine (MV3 CSP + Content-Encoding)
 │   ├── stage-pdfjs-assets.mjs   # Copies PDF.js worker & CMaps into public/pdfjs/
 │   ├── stage-tex-assets.mjs     # Stages BusyTeX WASM & TeX Live bundles into public/tex/
-│   ├── prerender-shells.mjs     # Emits 12,342 localized static HTML shells, 404.html, .nojekyll & sw.js
 │   ├── generate-i18n-check.mjs  # Verifies 100% key, placeholder & brand parity across all 22 locales
 │   ├── check-progress.mjs       # Validates 548-tool catalog integrity against specs/routes.json
 │   └── build-ext-zip.mjs        # Validates MV3 CSP invariants and packages jellykit-site-ext.zip
 ├── specs/                   # Canonical route list (routes.json), locale codes (locales.json) & progress
 ├── src/
-│   ├── components/          # Shared shell, navigation, command palette, universal file router, UI
+│   ├── components/          # Shared layout, page views, command palette, universal file router, UI
 │   ├── engines/             # Pure client-side processing & WASM engines
-│   ├── i18n/                # Translation runtime, per-batch English tool metadata (tools/) & 22 locales
+│   ├── ext/                 # Extension entry + hash router (Vite)
+│   ├── i18n/                # core.ts (server-safe translate), React hooks & 22 locale dictionaries
+│   ├── navigation/          # Framework-agnostic links/navigation (next/link on web, hash in ext)
+│   ├── seo/                 # Metadata: titles, canonical URLs, hreflang, Open Graph
+│   ├── shell/               # Persistent app chrome (shortcuts, drag & drop, dialogs)
 │   ├── state/               # Local-only preferences, favorites, and recents state
 │   ├── tools/               # Lazy-loaded category tool batches across all 12 categories
 │   └── utils/               # Router, magic-byte file detection, storage helpers
@@ -80,12 +94,13 @@ npm run check:progress
 npm run check:i18n
 ```
 
-### Build Web App (GitHub Pages / Static Hosting)
+### Build & Run the Website (Next.js)
 
-Stages PDF.js and BusyTeX WASM assets, builds the Vite web bundle, and prerenders localized HTML shells and the offline service worker into `clean-app/dist-web/`:
+Generates the tool indexes, stages PDF.js and BusyTeX WASM assets, and builds the Next.js app into `clean-app/.next/`. English pages are prerendered at build time; the other 21 locales are rendered on first request and cached. Deploy to any Next.js host (the repo's `netlify.toml` targets Netlify):
 
 ```bash
-npm run build:web
+npm run build
+npm start          # serve the production build on http://localhost:3000
 ```
 
 ### Package Chrome MV3 Extension
@@ -99,8 +114,11 @@ npm run package:ext
 ### Development & Tests
 
 ```bash
-# Start local Vite dev server
+# Start the Next.js dev server (website)
 npm run dev
+
+# Start the Vite dev server (extension UI)
+npm run dev:ext
 
 # Run unit tests (Vitest)
 npm run test:unit

@@ -1,5 +1,6 @@
 import type { CategoryId, CategoryMeta, ToolDefinition } from '../types/tool';
-import { getToolMeta } from '../i18n';
+import { getToolMeta } from '../i18n/core';
+import { TOOL_BATCHES } from './batches.generated';
 
 export const CATEGORY_METAS: readonly CategoryMeta[] = [
   { id: 'images', accent: '#5b7cfa', accentVar: 'var(--accent-blue)', order: 1 },
@@ -32,14 +33,9 @@ export function registerToolBatch(tools: readonly ToolDefinition[]): void {
   }
 }
 
-// Auto-discover batch manifest modules (./*/batch-m*.ts) at startup without edit conflicts
-const discoveredBatchModules = import.meta.glob<{
-  default?: readonly ToolDefinition[];
-  TOOLS?: readonly ToolDefinition[];
-}>('./*/batch-m*.ts', { eager: true });
-
-for (const mod of Object.values(discoveredBatchModules)) {
-  const batch = mod.default ?? mod.TOOLS;
+// Batch manifests (./*/batch-m*.ts) are indexed by scripts/generate-registries.mjs.
+// They only hold metadata + lazy `load()` functions, so this module is server-safe.
+for (const batch of TOOL_BATCHES) {
   if (Array.isArray(batch)) {
     registerToolBatch(batch);
   }

@@ -13,7 +13,8 @@ export default defineConfig({
     }
   },
   webServer: {
-    command: 'BUILD_TARGET=web npx vite preview --host 127.0.0.1 --port 4179 --strictPort',
+    // Requires a production build first: npm run build
+    command: 'npx next start --hostname 127.0.0.1 --port 4179',
     url: 'http://127.0.0.1:4179',
     reuseExistingServer: false
   }

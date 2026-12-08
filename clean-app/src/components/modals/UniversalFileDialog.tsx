@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, FileUp, Sparkles, X } from 'lucide-react';
 import type { FileDetectionResult } from '../../types/tool';
 import { useT } from '../../i18n';
+import { useNavigation } from '../../navigation';
 import {
   detectFileType,
   matchToolsForFile,
@@ -16,7 +17,6 @@ export interface UniversalFileDialogProps {
   notice?: string | null;
   onClose: () => void;
   onSelectFile: (file: File, source: 'drop' | 'pick' | 'paste') => void;
-  onNavigate: (canonicalPath: string) => void;
 }
 
 function formatBytes(bytes: number): string {
@@ -31,10 +31,10 @@ export function UniversalFileDialog({
   source,
   notice,
   onClose,
-  onSelectFile,
-  onNavigate
+  onSelectFile
 }: UniversalFileDialogProps) {
   const { t, toolMeta } = useT();
+  const { navigate: onNavigate } = useNavigation();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const [detected, setDetected] = useState<FileDetectionResult | null>(null);

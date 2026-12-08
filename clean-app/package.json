@@ -5,17 +5,26 @@
   "type": "module",
   "license": "MIT",
   "scripts": {
-    "dev": "vite",
+    "postinstall": "node scripts/patch-siglum.mjs",
+    "generate": "node scripts/generate-registries.mjs",
     "stage:pdfjs": "node scripts/stage-pdfjs-assets.mjs",
     "stage:tex": "node scripts/stage-tex-assets.mjs",
-    "build:web": "node scripts/stage-pdfjs-assets.mjs && node scripts/stage-tex-assets.mjs && BUILD_TARGET=web vite build && node scripts/prerender-shells.mjs",
-    "build:ext": "node scripts/stage-pdfjs-assets.mjs && node scripts/stage-tex-assets.mjs && BUILD_TARGET=ext vite build",
+    "stage:assets": "npm run stage:pdfjs && npm run stage:tex",
+    "predev": "npm run generate && npm run stage:pdfjs",
+    "dev": "next dev",
+    "prebuild": "npm run generate && npm run stage:assets",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "npm run generate && tsc --noEmit",
+    "build:web": "npm run build",
+    "dev:ext": "npm run generate && vite",
+    "build:ext": "npm run generate && npm run stage:assets && vite build",
     "package:ext": "npm run build:ext && node scripts/build-ext-zip.mjs",
     "check:progress": "node scripts/check-progress.mjs",
     "check:i18n": "node scripts/generate-i18n-check.mjs",
     "verify:milestone": "node scripts/verify-milestone.mjs",
-    "test:unit": "vitest run",
-    "test:e2e": "HTTP_PROXY= HTTPS_PROXY= http_proxy= https_proxy= NO_PROXY=127.0.0.1,localhost playwright test"
+    "test:unit": "npm run generate && vitest run",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@fontsource-variable/jetbrains-mono": "latest",
@@ -36,6 +45,7 @@
     "mammoth": "latest",
     "marked": "latest",
     "nanoid": "^5.1.16",
+    "next": "^16.5.1",
     "omggif": "latest",
     "papaparse": "latest",
     "pdf-lib": "latest",
@@ -49,11 +59,13 @@
   },
   "devDependencies": {
     "@playwright/test": "1.56.1",
+    "@tailwindcss/postcss": "^4.3.5",
     "@tailwindcss/vite": "latest",
     "@types/diff": "latest",
     "@types/dompurify": "latest",
     "@types/js-yaml": "latest",
     "@types/katex": "latest",
+    "@types/node": "^22.20.7",
     "@types/papaparse": "latest",
     "@types/qrcode": "latest",
     "@types/react": "latest",
@@ -65,5 +77,8 @@
     "typescript": "latest",
     "vite": "^6.4.6",
     "vitest": "^3.2.7"
+  },
+  "engines": {
+    "node": ">=20.9.0"
   }
 }

@@ -1,13 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, Search, X } from 'lucide-react';
 import { useT } from '../../i18n';
+import { useNavigation } from '../../navigation';
 import { CATEGORY_METAS, getCategoryMeta, searchTools } from '../../tools/registry';
 import { CategoryIcon } from '../layout/Icons';
 
 export interface CommandPaletteDialogProps {
   open: boolean;
   onClose: () => void;
-  onNavigate: (canonicalPath: string) => void;
 }
 
 interface PaletteItem {
@@ -19,12 +19,9 @@ interface PaletteItem {
   accent: string;
 }
 
-export function CommandPaletteDialog({
-  open,
-  onClose,
-  onNavigate
-}: CommandPaletteDialogProps) {
+export function CommandPaletteDialog({ open, onClose }: CommandPaletteDialogProps) {
   const { t, toolMeta } = useT();
+  const { navigate: onNavigate } = useNavigation();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState('');

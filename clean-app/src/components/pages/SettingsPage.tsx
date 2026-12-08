@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Monitor, Moon, Sun, Trash2 } from 'lucide-react';
 import type { LocaleCode, ThemeMode } from '../../types/tool';
 import { SUPPORTED_LOCALES, useT } from '../../i18n';
+import { useChangeLocale } from '../../navigation';
 import {
   clearAllLocalData,
   setSidebarCollapsed,
@@ -9,15 +10,10 @@ import {
   usePreferences
 } from '../../state/preferences';
 
-export interface SettingsPageProps {
-  onChangeLocale: (locale: LocaleCode) => void;
-}
-
-export function SettingsPage({
-  onChangeLocale
-}: SettingsPageProps) {
-  const { t } = useT();
-  const { theme, locale, sidebarCollapsed } = usePreferences();
+export function SettingsPage() {
+  const { t, locale } = useT();
+  const onChangeLocale = useChangeLocale();
+  const { theme, sidebarCollapsed } = usePreferences();
   const [cleared, setCleared] = useState(false);
 
   const themes: Array<{ mode: ThemeMode; label: string; icon: typeof Sun }> = [

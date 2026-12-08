@@ -1,3 +1,5 @@
+import { BASE_URL } from './runtime';
+
 interface ChromeRuntimeLike {
   id?: string;
   getURL?: (path: string) => string;
@@ -17,7 +19,7 @@ export function resolveAssetUrl(assetPath: string): string {
   if (runtime?.id && typeof runtime.getURL === 'function') {
     return runtime.getURL(clean);
   }
-  const base = import.meta.env.BASE_URL || '/';
+  const base = BASE_URL;
   const normalizedBase = base.endsWith('/') ? base : `${base}/`;
   return `${normalizedBase}${clean}`;
 }

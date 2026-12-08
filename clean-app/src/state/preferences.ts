@@ -2,14 +2,9 @@ import { useSyncExternalStore } from 'react';
 import type { LocaleCode, ThemeMode } from '../types/tool';
 import { isRtlLocaleCode, isValidLocale, parseRoutePath } from '../utils/router';
 
-export const STORAGE_KEYS = {
-  theme: 'jk_theme',
-  locale: 'jk_locale',
-  sidebarCollapsed: 'jk_sidebar_collapsed',
-  favorites: 'jk_favorites',
-  recents: 'jk_recents',
-  supportDismissed: 'jk_support_dismissed'
-} as const;
+import { STORAGE_KEYS } from './storage-keys';
+
+export { STORAGE_KEYS };
 
 export const LOCAL_DB_NAME = 'jellykit-local-db';
 export const LOCAL_DB_VERSION = 1;
@@ -207,9 +202,28 @@ export function getPreferencesSnapshot(): PreferencesSnapshot {
   return cachedSnapshot;
 }
 
-export function usePreferences(): PreferencesSnapshot {
-  return useSyncExternalStore(subscribePreferences, getPreferencesSnapshot, getPreferencesSnapshot);
+// Deterministic snapshot for server rendering and hydration. Real values from
+// localStorage are applied right after hydration by useSyncExternalStore.
+const SERVER_SNAPSHOT: PreferencesSnapshot = {
+  theme: 'light',
+  resolvedTheme: 'light',
+  locale: 'en',
+  sidebarCollapsed: false,
+  supportDismissed: false
+};
+
+function getServerPreferencesSnapshot(): PreferencesSnapshot {
+  return SERVER_SNAPSHOT;
 }
+
+export function usePreferences(): PreferencesSnapshot {
+  return useSyncExternalStore(
+    subscribePreferences,
+    getPreferencesSnapshot,
+    getServerPreferencesSnapshot
+  );
+}
+
 
 export function openLocalDb(): Promise<IDBDatabase | null> {
   if (typeof indexedDB === 'undefined') {

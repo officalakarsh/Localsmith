@@ -8,7 +8,11 @@ test('M3.3 Text, Diff, and Markdown tools operate locally with DOMPurify XSS san
   const externalRequests: string[] = [];
 
   page.on('console', (msg) => {
-    if (msg.type() === 'error') consoleErrors.push(msg.text());
+    if (msg.type() !== 'error') return;
+    // The XSS payload below intentionally renders <img src=x>; the server
+    // correctly answers that relative URL with a 404, which is expected.
+    if (msg.location().url.endsWith('/markdown-editor/x')) return;
+    consoleErrors.push(msg.text());
   });
   page.on('pageerror', (err) => pageErrors.push(err.message));
   page.on('request', (req) => {

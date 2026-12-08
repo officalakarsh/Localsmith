@@ -81,7 +81,7 @@ test('M6.2 serves all 20 security tool routes HTTP 200 and processes crypto/priv
   await page.goto('/tools/text-redactor/');
   await expect(page.getByTestId('redacted-output')).toContainText('[REDACTED:EMAIL]');
   await page.getByRole('textbox', { name: 'Custom redaction regex', exact: true }).fill('(a+)+');
-  await expect(page.getByRole('alert')).toContainText('nested quantifier');
+  await expect(page.locator('[role="alert"]:not(#__next-route-announcer__)')).toContainText('nested quantifier');
 
   // Password Generator
   await page.goto('/tools/password-generator/');
